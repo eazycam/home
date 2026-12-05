@@ -1070,12 +1070,13 @@ function countUp(el) {
 const getJSON = u => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
 Promise.all([getJSON('files/stats.json'), getJSON(STATS_URL)]).then(([inst, fs]) => {
   const f = fs?.fields || {}, rt = f.ratings?.mapValue?.fields || {};
-  const S = { downloads: inst?.total, android: inst?.android, windows: inst?.windows, active: fsVal(f.activeUsers), countries: fsVal(f.countries), rating: fsVal(rt.average), ratings: fsVal(rt.total) };
+  // stats.json values win; Firestore fills anything it doesn't have.
+  const S = { downloads: inst?.total, android: inst?.android, windows: inst?.windows, active: inst?.activeUsers ?? fsVal(f.activeUsers), countries: inst?.countries ?? fsVal(f.countries), rating: inst?.rating ?? fsVal(rt.average), ratings: inst?.rating ? null : fsVal(rt.total) };
   const cells = [
     S.downloads && [S.downloads, 0, 'installs', `${S.android.toLocaleString('en-IN')} on Google Play · ${S.windows.toLocaleString('en-IN')} on Windows`],
     S.active && [S.active, 0, 'active users', 'in the last 30 days'],
     S.countries && [S.countries, 0, 'countries', 'and counting'],
-    S.ratings > 0 && [S.rating, 1, 'average rating', `from ${S.ratings} reviews on eazycam.app`],
+    S.rating && [S.rating, 1, 'average rating', S.ratings ? `from ${S.ratings} reviews` : 'from Eazycam users'],
   ].filter(Boolean);
   if (!cells.length) return;
   const row = $('#numbers');

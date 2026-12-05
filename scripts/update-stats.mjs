@@ -2,7 +2,8 @@
 //   Android: the install count Google Play embeds in the public listing (behind the rounded "1K+").
 //   Windows: download counts of the installer assets on GitHub Releases.
 // Run daily by .github/workflows/stats.yml. Node 18+, no dependencies.
-import { writeFile } from 'node:fs/promises';
+// rating, activeUsers and countries in the same file are set separately and preserved here.
+import { readFile, writeFile } from 'node:fs/promises';
 
 const PLAY_ID = 'com.eazycam.app';
 const REPO = 'eazycam/home';
@@ -23,7 +24,9 @@ async function windowsDownloads() {
   return (await res.json()).flatMap(r => r.assets).filter(a => /\.(exe|msi|zip)$/i.test(a.name)).reduce((n, a) => n + a.download_count, 0);
 }
 
+// Fields this script doesn't collect (rating, activeUsers, countries) are kept as they are in the file.
+const previous = JSON.parse(await readFile(OUT, 'utf8').catch(() => '{}'));
 const [android, windows] = await Promise.all([playInstalls(), windowsDownloads()]);
-const stats = { android, windows, total: android + windows, updatedAt: new Date().toISOString() };
+const stats = { ...previous, android, windows, total: android + windows, updatedAt: new Date().toISOString() };
 await writeFile(OUT, JSON.stringify(stats, null, 2) + '\n');
 console.log(stats);
