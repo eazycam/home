@@ -19,6 +19,8 @@ jobs:
       - run: node scripts/update-stats.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+          GA4_SERVICE_ACCOUNT: ${{ secrets.GA4_SERVICE_ACCOUNT }}
       - name: Commit if changed
         run: |
           git diff --quiet prototype/files/stats.json && exit 0
