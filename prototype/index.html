@@ -215,8 +215,8 @@ table { border-collapse: collapse; width: 100%; }
 .facts svg { width: 15px; height: 15px; color: var(--accent); }
 
 /* Stage: laptop + phone, tilted back, flattening as you scroll (see heroFrame) */
-.stage { position: relative; z-index: 2; height: 560px; margin-top: 36px; perspective: 2200px; text-align: left; }
-.stage-in { position: absolute; inset: 0; transform-origin: 50% 0; transform: rotateX(var(--rx, 12deg)) scale(var(--s, .96)); will-change: transform; }
+.stage { position: relative; z-index: 2; height: calc(560px * var(--k, 1)); margin-top: 36px; perspective: 2200px; text-align: left; }
+.stage-in { position: absolute; top: 0; left: 50%; width: 1120px; height: 560px; margin-left: -560px; transform-origin: 50% 0; transform: scale(var(--k, 1)) rotateX(var(--rx, 12deg)) scale(var(--s, .96)); will-change: transform; }
 .stage .dev-book { position: absolute; left: 170px; top: 0; --w: 780px; }
 .stage .dev-phone { position: absolute; left: 912px; top: 120px; --w: 200px; transform: translateX(var(--px, 40px)); }
 .chip-card { position: absolute; z-index: 3; display: flex; gap: 12px; align-items: center; text-align: left; padding: 12px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-lg); font-size: var(--fs-small); color: var(--text-2); }
@@ -358,10 +358,10 @@ table { border-collapse: collapse; width: 100%; }
 .chapter .lead { margin-top: 14px; }
 .chapter ul { list-style: none; margin-top: 20px; display: grid; gap: 8px; font-size: var(--fs-small); color: var(--text-2); }
 .chapter li::before { content: "✓"; color: var(--accent); margin-right: 10px; }
-.ch-vis { position: relative; height: 380px; border-radius: 20px; background: var(--bg-soft); border: 1px solid var(--line); overflow: hidden; }
+.ch-vis { position: relative; min-height: 380px; border-radius: 20px; background: var(--bg-soft); border: 1px solid var(--line); overflow: hidden; }
 .ch-vis .dev-phone { position: absolute; left: 50%; top: 34px; --w: 150px; margin-left: -75px; }
 /* USB chapter: phone cabled into the laptop, drawn on a fixed 528 × 380 canvas */
-.usb-scene { position: absolute; left: 50%; top: 0; width: 528px; height: 380px; margin-left: -264px; }
+.usb-scene { position: relative; width: 528px; height: 380px; margin: 0 auto; }
 .usb-scene .dev-book { position: absolute; left: 206px; top: 150px; --w: 316px; }
 .usb-scene .dev-phone { position: absolute; left: 56px; top: 36px; --w: 120px; margin: 0; z-index: 2; }
 .cable { position: absolute; inset: 0; width: 528px; height: 380px; z-index: 3; overflow: visible; }
@@ -484,7 +484,6 @@ footer { background: var(--bg-soft); border-top: 1px solid var(--line); padding:
 @media (max-width: 1080px) {
   .pin .rail, .darkband .rail, .p-hero, .chapter, .faq-grid, .hub-head, .two { grid-template-columns: 1fr; }
   .chapter.flip .ch-vis { order: 0; }
-  .stage { height: 520px; } .stage-in { left: 50%; width: 1120px; margin-left: -560px; transform: scale(.8); transform-origin: 50% 0; }
   .pin { height: auto; } .pin .sticky { position: static; height: auto; padding: var(--sec) 0; }
   .workbench { grid-template-columns: 1fr; } .wb-col + .wb-col { border-left: 0; border-top: 1px solid var(--line); }
   .cards { grid-template-columns: 1fr 1fr; }
@@ -492,12 +491,10 @@ footer { background: var(--bg-soft); border-top: 1px solid var(--line); padding:
 }
 @media (max-width: 720px) {
   :root { --fs-display: 36px; --fs-title: 32px; --fs-h2: 28px; --gutter: 16px; --sec: 64px; }
-  .links, .marks { display: none; }
   .cards, .dl-grid, .feats, .how, .specs { grid-template-columns: 1fr; }
   .specs div { border-left: 0; border-top: 1px solid var(--line); } .specs div:first-child { border-top: 0; }
   .exams { grid-template-columns: 1fr 1fr; }
-  .stage { height: 300px; margin-top: 32px; } .stage-in { transform: scale(.42); } .chip-card { display: none; }
-  .setup-vis, .feat-vis, .p-hero-vis { transform: scale(.55); transform-origin: 0 0; height: 300px; }
+  .stage { margin-top: 28px; }
   .head-row, .cta-band, .ask, .tool-hero { flex-direction: column; align-items: flex-start; }
   .foot { grid-template-columns: 1fr 1fr; }
 }
@@ -694,6 +691,65 @@ footer { background: var(--bg-soft); border-top: 1px solid var(--line); padding:
 .bridge h2 { margin-top: 10px; }
 
 @media (max-width: 1080px) { .problem .rail { grid-template-columns: 1fr; } }
+
+/* =====================================================================
+   Small screens: menu, scale-to-fit scenes, single-column layouts
+   ===================================================================== */
+.menu-btn { display: none; }
+.menu-btn path { transition: transform .3s var(--ease), opacity .2s; transform-origin: 12px 12px; }
+.nav.open .menu-btn .l1 { transform: translateY(5px) rotate(45deg); }
+.nav.open .menu-btn .l2 { opacity: 0; }
+.nav.open .menu-btn .l3 { transform: translateY(-5px) rotate(-45deg); }
+/* Fixed-size device scenes scale down as one piece (see scaleFit in JS). */
+[data-fit-w] { transform-origin: 0 0; }
+/* Grid columns must be allowed to shrink below a scene's design width, or the scene widens the page. */
+.pin .rail > *, .darkband .rail > *, .p-hero > *, .chapter > *, .problem .rail > *, .moments .rail > * { min-width: 0; }
+@media (max-width: 1080px) {
+  .cards { grid-template-columns: 1fr 1fr; }
+  .tool-top, .plan-grid, .hub-head { grid-template-columns: 1fr; }
+  .moments .rail { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 860px) {
+  .menu-btn { display: grid; }
+  .nav .rail { gap: 16px; }
+  .links { position: fixed; left: 0; right: 0; top: var(--nav-h); flex-direction: column; gap: 0; padding: 8px var(--gutter) 20px; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); font-size: 17px; opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .25s var(--ease), transform .3s var(--ease); }
+  .links a { padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--text); }
+  .links a:last-child { border-bottom: 0; }
+  .nav.open .links { opacity: 1; transform: none; pointer-events: auto; }
+  .nav.open { background: var(--bg); }
+  .strip .rail { flex-direction: column; align-items: flex-start; gap: 12px; height: auto; padding-top: 20px; padding-bottom: 20px; }
+  .marks { flex-wrap: wrap; justify-content: flex-start; gap: 10px 22px; font-size: 15px; }
+}
+@media (max-width: 720px) {
+  .nav-right .btn-primary { height: 36px; padding: 0 12px; font-size: 14px; }
+  .nav-right .icon-btn { width: 36px; height: 36px; }
+  .cards, .how, .plan-grid, .two, .msetup, .dl-grid { grid-template-columns: 1fr; }
+  .hero { padding-top: 32px; }
+  .hero .cta-row { flex-direction: column; align-items: stretch; width: 100%; max-width: 320px; }
+  .chip-card { display: none; }
+  /* Keep the colour field under the devices only, clear of the hero text. */
+  .field { height: 44vw; clip-path: polygon(0 22%, 100% 0, 100% 100%, 0 100%); }  /* devices scale with width, so the field does too */
+  .ch-vis:has(.usb-scene) { min-height: 0; }
+  .head-row { margin-bottom: 28px; }
+  .dl { min-height: 0; padding: 24px; }
+  .dl > :not(.art) { max-width: 100%; }
+  .dl .art { display: none; }
+  .ask { padding: 18px; }
+  .chapter { padding: 48px 0; gap: 32px; }
+  .ch-vis { height: auto; }
+  .problem .rail, .darkband .rail { gap: 32px; }
+  .cta-band { padding: 28px; }
+  .tool-top { padding: 20px 0 40px; gap: 28px; }
+  .plan { padding: 22px; }
+  .glance-wrap { overflow-x: auto; }
+  .glance { min-width: 640px; }
+  .grp-head { flex-direction: column; gap: 4px; }
+  .faq-grid { gap: 24px; }
+  .copy { flex-direction: column; gap: 6px; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { flex: none; }
+}
 </style>
 </head>
 <body>
@@ -701,7 +757,7 @@ footer { background: var(--bg-soft); border-top: 1px solid var(--line); padding:
 <header class="nav">
   <div class="rail">
     <a class="wordmark" href="#home" data-go="home" aria-label="Eazycam home">eazy<span>cam</span></a>
-    <nav class="links" aria-label="Main">
+    <nav class="links" id="mainNav" aria-label="Main">
       <a href="#product" data-go="product">Eazycam</a>
       <a href="#tools" data-go="tools">Tools</a>
       <a href="#setup" data-go="home" data-hash="setup">How it works</a>
@@ -710,6 +766,7 @@ footer { background: var(--bg-soft); border-top: 1px solid var(--line); padding:
     <div class="nav-right">
       <button class="icon-btn" id="theme" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       <a class="btn btn-primary" href="#download" data-go="home" data-hash="download">Download</a>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
     </div>
   </div>
 </header>
@@ -825,7 +882,7 @@ footer { background: var(--bg-soft); border-top: 1px solid var(--line); padding:
             <div class="step"><b>03</b><h3>Pick “Eazycam” in your app</h3><p>Zoom, Meet, Teams or OBS list Eazycam like any other camera. That’s it.</p></div>
           </div>
         </div>
-        <div class="setup-vis">
+        <div class="setup-vis" data-fit-w="640" data-fit-h="520">
           <div class="dev-book"><img src="files/frame-book-shadow.png" alt=""><img src="files/frame-book-back.png" alt="">
             <div class="fit" data-w="1100" data-h="650">
               <div class="fit-in">
@@ -869,7 +926,7 @@ footer { background: var(--bg-soft); border-top: 1px solid var(--line); padding:
           <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3>Named “Eazycam” everywhere</h3><p>Shows up as its own camera in Zoom, Meet, Teams and OBS.</p></div>
         </div>
       </div>
-      <div class="feat-vis">
+      <div class="feat-vis" data-fit-w="528" data-fit-h="540">
         <div class="dev-phone"><div class="fit" data-w="360" data-h="800" data-tpl="t-phone-live"></div><img src="files/frame-pixel6.png" alt=""></div>
         <div class="float reveal" style="left:236px;top:80px;width:280px"><div class="micro">Connection</div>
           <div class="tl-row"><span class="t">10:02</span><i></i><span>Streaming over Wi-Fi</span></div>
@@ -944,7 +1001,7 @@ footer { background: var(--bg-soft); border-top: 1px solid var(--line); padding:
         <p class="lead">Your phone’s camera is far better than the one in your laptop. Eazycam sends it to your computer in 1080p, over Wi-Fi or a USB cable, and it shows up as a normal camera in every app.</p>
         <div class="cta-row"><a class="btn btn-primary" href="#download" data-go="home" data-hash="download">Download free</a><a class="btn btn-ghost" href="#setup" data-go="home" data-hash="setup">See how setup works</a></div>
       </div>
-      <div class="p-hero-vis">
+      <div class="p-hero-vis" data-fit-w="565" data-fit-h="460">
         <div class="dev-book"><img src="files/frame-book-shadow.png" alt=""><img src="files/frame-book-back.png" alt=""><div class="fit" data-w="1100" data-h="650" data-tpl="t-desk-app"></div><img class="glare" src="files/frame-book-fore.png" alt=""></div>
         <div class="dev-phone"><div class="fit" data-w="360" data-h="800" data-tpl="t-phone-live"></div><img src="files/frame-pixel6.png" alt=""></div>
       </div>
@@ -954,7 +1011,7 @@ footer { background: var(--bg-soft); border-top: 1px solid var(--line); padding:
     <section class="chapter">
       <div><span class="eyebrow">Connection</span><h2 class="h2" style="margin-top:12px">Plug in, or don’t.</h2><p class="lead">Wi-Fi works across the room. A USB cable gives the lowest delay and charges your phone while you talk.</p><ul><li>USB works without developer options</li><li>Finds your computer on Wi-Fi by itself</li><li>Switch between the two mid-call</li></ul></div>
       <div class="ch-vis">
-        <div class="usb-scene">
+        <div class="usb-scene" data-fit-w="528" data-fit-h="380">
           <div class="dev-book"><img src="files/frame-book-shadow.png" alt=""><img src="files/frame-book-back.png" alt=""><div class="fit" data-w="1100" data-h="650" data-tpl="t-desk-app" data-link="USB · 3 ms"></div><img class="glare" src="files/frame-book-fore.png" alt=""></div>
           <div class="dev-phone"><div class="fit" data-w="360" data-h="800" data-tpl="t-phone-live" data-link="USB · 3 ms"></div><img src="files/frame-pixel6.png" alt=""></div>
           <svg class="cable" viewBox="0 0 528 380" aria-hidden="true">
@@ -1087,6 +1144,29 @@ Promise.all([getJSON('files/stats.json'), getJSON(STATS_URL)]).then(([inst, fs])
   if (S.downloads) { $('[data-stat="phonesLive"]').closest('.live').innerHTML = `<span class="pulse"></span><span><b class="num">${S.downloads.toLocaleString('en-IN')}</b> installs across Android and Windows</span>`; $('[data-stat-line]').hidden = false; }
 });
 
+/* ---------- Mobile menu ---------- */
+const nav = $('.nav'), menuBtn = $('#menuBtn');
+const setMenu = open => { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+$('#mainNav').addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* ---------- Scale-to-fit: fixed-size scenes shrink as one piece on narrow screens ---------- */
+function scaleFit() {
+  $$('[data-fit-w]').forEach(el => {
+    const par = el.parentElement, ps = getComputedStyle(par);
+    const box = par.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight);  // inner width, not padding box
+    const w = +el.dataset.fitW, h = +el.dataset.fitH, k = Math.min(1, box / w);
+    el.style.width = w + 'px'; el.style.height = h + 'px';
+    el.style.transform = k < 1 ? `scale(${k})` : '';
+    el.style.marginBottom = k < 1 ? `${-(1 - k) * h}px` : '';
+    el.style.marginLeft = k < 1 ? '0' : '';
+    el.style.marginRight = k < 1 ? `${-(1 - k) * w}px` : '';  // scale() doesn't shrink layout width; give it back
+  });
+  const st = $('.stage'); if (st) st.style.setProperty('--k', Math.min(1, st.clientWidth / 1120));
+}
+addEventListener('resize', scaleFit);
+
 /* ---------- Theme ---------- */
 $('#theme').onclick = () => document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
 
@@ -1094,7 +1174,8 @@ $('#theme').onclick = () => document.documentElement.dataset.theme = document.do
 $$('.fit[data-tpl]').forEach(f => { const w = document.createElement('div'); w.className = 'fit-in'; w.append($('#' + f.dataset.tpl).content.cloneNode(true)); f.append(w); });
 // Per-instance connection label (e.g. the USB chapter shows "USB · 3 ms" instead of Wi-Fi).
 $$('.fit[data-link]').forEach(f => $$('.tag, small', f).forEach(t => { t.textContent = t.textContent.replace('Wi-Fi · 12 ms', f.dataset.link); }));
-function fitAll() { $$('.fit').forEach(f => { if (f.offsetWidth) f.style.setProperty('--k', f.offsetWidth / f.dataset.w); }); }
+function fitAll() {
+  scaleFit(); $$('.fit').forEach(f => { if (f.offsetWidth) f.style.setProperty('--k', f.offsetWidth / f.dataset.w); }); }
 new ResizeObserver(fitAll).observe(document.body);
 
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
