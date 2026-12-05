@@ -1064,8 +1064,8 @@ const ease = t => 1 - Math.pow(1 - t, 3);
 const STATS_URL = 'https://firestore.googleapis.com/v1/projects/eazycam-website/databases/(default)/documents/stats/counters?key=AIzaSyCRa0GnneOm4GenSiC-nc0XgAcVX8bS6H8';
 const fsVal = v => v && (v.integerValue != null ? +v.integerValue : v.doubleValue != null ? +v.doubleValue : null);
 function countUp(el) {
-  const to = +el.dataset.to, dec = +(el.dataset.dec || 0), t0 = performance.now();
-  (function step(t) { const k = ease(clamp((t - t0) / 1400)); el.textContent = (to * k).toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec }); if (k < 1) requestAnimationFrame(step); })(t0);
+  const to = +el.dataset.to, dec = +(el.dataset.dec || 0), suffix = el.dataset.suffix || '', t0 = performance.now();
+  (function step(t) { const k = ease(clamp((t - t0) / 1400)); el.textContent = (to * k).toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + (k < 1 ? '' : suffix); if (k < 1) requestAnimationFrame(step); })(t0);
 }
 const getJSON = u => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
 Promise.all([getJSON('files/stats.json'), getJSON(STATS_URL)]).then(([inst, fs]) => {
@@ -1074,13 +1074,14 @@ Promise.all([getJSON('files/stats.json'), getJSON(STATS_URL)]).then(([inst, fs])
   const S = { downloads: inst?.total, android: inst?.android, windows: inst?.windows, active: inst?.activeUsers ?? fsVal(f.activeUsers), countries: inst?.countries ?? fsVal(f.countries), rating: inst?.rating ?? fsVal(rt.average), ratings: inst?.rating ? null : fsVal(rt.total) };
   const cells = [
     S.downloads && [S.downloads, 0, 'installs', `${S.android.toLocaleString('en-IN')} on Google Play · ${S.windows.toLocaleString('en-IN')} on Windows`],
-    S.active && [S.active, 0, 'active users', 'in the last 30 days'],
+    S.active && [S.active, 0, 'monthly active users', 'on Android and Windows'],
     S.countries && [S.countries, 0, 'countries', 'and counting'],
     S.rating && [S.rating, 1, 'average rating', S.ratings ? `from ${S.ratings} reviews` : 'from Eazycam users'],
   ].filter(Boolean);
   if (!cells.length) return;
   const row = $('#numbers');
-  $('.num-grid', row).innerHTML = cells.map(([v, d, l, sub]) => `<div><b class="num" data-to="${v}" data-dec="${d}">0</b><span>${l}</span><small>${sub}</small></div>`).join('');
+  // A value can be a number or a string like "500+".
+  $('.num-grid', row).innerHTML = cells.map(([v, d, l, sub]) => { const [, n, sfx = ''] = String(v).match(/^([\d.]+)(.*)$/) || [, v]; return `<div><b class="num" data-to="${n}" data-dec="${d}" data-suffix="${sfx}">0</b><span>${l}</span><small>${sub}</small></div>`; }).join('');
   row.hidden = false;
   new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { $$('[data-to]', row).forEach(countUp); o.disconnect(); } }), { threshold: .4 }).observe(row);
   if (S.downloads) { $('[data-stat="phonesLive"]').closest('.live').innerHTML = `<span class="pulse"></span><span><b class="num">${S.downloads.toLocaleString('en-IN')}</b> installs across Android and Windows</span>`; $('[data-stat-line]').hidden = false; }
