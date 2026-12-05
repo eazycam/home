@@ -1,0 +1,11 @@
+{
+  // Static site on Cloudflare Workers. `previews` is required by `wrangler preview`,
+  // which Cloudflare runs for non-production branches.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "home",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  },
+  "previews": {}
+}
