@@ -61,7 +61,7 @@ export function mount(root: HTMLElement) {
 
   const reset = () => {
     result = null; show('.vc-result', false); show('[data-act="save"]', false); show('.vc-progress', false); status('');
-    $<HTMLButtonElement>('[data-act="go"]').hidden = false;
+    $<HTMLButtonElement>('[data-act="go"]').hidden = false; $('[data-act="go"]').classList.replace('btn-ghost', 'btn-primary');
   };
 
   const load = async (f: File) => {
@@ -146,7 +146,7 @@ export function mount(root: HTMLElement) {
         : `<b>${mb(blob.size)}</b> · This video was already well compressed, so it couldn’t get much smaller.`;
       if (o.limit && blob.size > o.limit) $('.vc-result').insertAdjacentHTML('beforeend', ' · Still above your limit: try a lower resolution or remove the sound.');
       URL.revokeObjectURL(url); url = URL.createObjectURL(blob); video.src = `${url}#t=0.1`;
-      show('.vc-result', true); show('[data-act="save"]', true); status('Done');
+      show('.vc-result', true); show('[data-act="save"]', true); status('Done'); $('[data-act="go"]').classList.replace('btn-primary', 'btn-ghost');
       recordUse('video-compressor');
     } catch {
       status('');
