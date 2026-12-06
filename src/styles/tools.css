@@ -202,3 +202,21 @@ input:disabled + *, .check:has(input:disabled) { opacity: .5; cursor: not-allowe
 .rl-hint { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 6px 12px; border-radius: 99px; background: rgba(0,0,0,.45); color: #fff; font-size: 12px; opacity: 0; transition: opacity .4s; pointer-events: none; }
 .rl-light:fullscreen .rl-hint, .rl-faux .rl-hint { opacity: 1; animation: rl-hint 3s forwards; }
 @keyframes rl-hint { 70% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Ring light: steps, QR, camera check, big start */
+.rl-steps { padding: 14px; border-radius: 10px; background: var(--accent-bg); font-size: var(--fs-small); }
+.rl-steps b { color: var(--accent); font-weight: 600; }
+.rl-steps ol { margin: 6px 0 0 18px; display: grid; gap: 4px; color: var(--text-2); }
+.rl-qr { display: grid; grid-template-columns: 84px 1fr; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.rl-qr-code svg { width: 84px; height: 84px; display: block; border-radius: 6px; background: #fff; }
+.rl-qr b { display: block; font-size: var(--fs-small); font-weight: 600; }
+.rl-qr span { font-size: var(--fs-micro); color: var(--text-3); line-height: 1.45; display: block; margin-top: 4px; }
+.rl-big { height: 48px; padding: 0 22px; font-size: 16px; }
+.rl-cam { position: absolute; z-index: 2; left: 50%; top: 50%; width: 42%; aspect-ratio: 4 / 3; transform: translate(-50%, -50%); border-radius: 14px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.35); background: #000; cursor: default; }
+.rl-cam video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.rl-meter { position: absolute; left: 10px; bottom: 10px; padding: 5px 10px; border-radius: 99px; font-size: 12px; font-weight: 500; color: #fff; background: rgba(0,0,0,.6); }
+.rl-meter[data-level="low"] { background: #C2410C; }
+.rl-meter[data-level="ok"] { background: #15803D; }
+.rl-tapstart { position: fixed; inset: 0; z-index: 2000; display: grid; place-content: center; gap: 8px; text-align: center; border: 0; background: #FFF6EC; color: #121A15; font: inherit; cursor: pointer; }
+.rl-tapstart b { font-size: 28px; font-weight: 600; letter-spacing: -.02em; }
+.rl-tapstart span { font-size: 15px; color: #4B5650; }
