@@ -49,7 +49,7 @@ export const TOOLS: Tool[] = [
   t({ slug: 'auto-framing', name: 'Auto-framing', cat: 'look', desc: 'Keeps you centred in the shot as you move, like Center Stage.', runs: 'browser', fresh: true, who: '4126695' }),
   t({ status: 'live', slug: 'ring-light', name: 'Screen Ring Light', cat: 'look', desc: 'Turns a spare screen or tablet into a soft, adjustable light for your face.', runs: 'browser', fresh: true, who: '7594319' }),
   t({ slug: 'interview-coach', name: 'Interview Practice Coach', cat: 'look', desc: 'Practise answers on camera and see your eye contact, filler words and pace.', runs: 'browser', who: '7793729' }),
-  t({ slug: 'auto-subtitles', name: 'Auto Subtitles', cat: 'edit', desc: 'Accurate captions in English, Hindi and Hinglish, timed to every word.', runs: 'browser', pop: 4, who: '6325954' }),
+  t({ status: 'live', slug: 'auto-subtitles', name: 'Auto Subtitles', cat: 'edit', desc: 'Accurate captions in English, Hindi and Hinglish, timed to every word.', runs: 'browser', pop: 4, who: '6325954' }),
   t({ slug: 'caption-styles', name: 'Animated Captions', cat: 'edit', desc: 'Bold, word-by-word captions made for Reels, Shorts and TikTok.', runs: 'browser', who: '17744150' }),
   t({ slug: 'silence-remover', name: 'Silence & Filler Remover', cat: 'edit', desc: 'Cuts long pauses and “um”s automatically, so your video moves.', runs: 'browser', who: '9897984' }),
   t({ slug: 'voice-enhancer', name: 'Voice Enhancer', cat: 'edit', desc: 'Removes fan, traffic and echo, and makes any mic sound like a studio.', runs: 'browser', pop: 6 }),
