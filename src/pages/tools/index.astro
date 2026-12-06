@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import { TOOLS } from '../../data/tools';
+---
+<Base title="Tools for everything you do on camera · Eazycam" description="Record, look better, edit, grow and go live. Tools that run in your browser.">
+  <main class="page on"><div class="rail sec"><h1 class="title">Tools</h1><div class="cards" style="margin-top:32px">{TOOLS.map(t => <ToolCard tool={t} />)}</div></div></main>
+</Base>

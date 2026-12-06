@@ -23,4 +23,6 @@ function initReveal() {
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 }
 
-document.addEventListener('astro:page-load', () => { initTheme(); initMenu(); initReveal(); });
+import { watchFit } from './fit';
+
+document.addEventListener('astro:page-load', () => { initTheme(); initMenu(); initReveal(); watchFit(); });

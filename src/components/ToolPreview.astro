@@ -1,0 +1,7 @@
+---
+import type { Tool } from '../data/tools';
+import { previewHtml } from '../lib/previews';
+interface Props { tool: Tool }
+const { tool } = Astro.props;
+---
+<div class="fit" data-w="440" data-h="264"><div class="fit-in" set:html={previewHtml(tool)} /></div>

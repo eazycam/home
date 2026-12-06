@@ -1,0 +1,18 @@
+---
+import type { Tool } from '../data/tools';
+import { CATS } from '../data/tools';
+import ToolPreview from './ToolPreview.astro';
+import PlanBadges from './PlanBadges.astro';
+interface Props { tool: Tool }
+const { tool } = Astro.props;
+const keywords = `${tool.name} ${tool.desc} ${CATS[tool.cat].name}`.toLowerCase();
+---
+<a class="tcard reveal" href={`/tools/${tool.slug}/`} data-cat={tool.cat} data-k={keywords}>
+  <ToolPreview tool={tool} />
+  <div class="tbody">
+    <h3>{tool.name}{tool.fresh && <span class="tg new">New</span>}</h3>
+    <p>{tool.desc}</p>
+    <div class="tags"><span class="tg">{CATS[tool.cat].name}</span><span class="tg">{tool.runs === 'ai' ? 'Uses AI' : 'In your browser'}</span></div>
+  </div>
+  <div class="tfoot"><PlanBadges /><span class="open">{tool.status === 'live' ? 'Open tool →' : 'Coming soon'}</span></div>
+</a>
