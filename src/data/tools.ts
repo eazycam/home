@@ -35,7 +35,7 @@ const defaultFaq = (d: Draft): Tool['faq'] => [
 const t = (d: Draft): Tool => ({ status: 'soon', ...d, faq: d.faq ?? defaultFaq(d) });
 
 export const TOOLS: Tool[] = [
-  t({ slug: 'screen-recorder', name: 'Screen + Webcam Recorder', cat: 'record', desc: 'Record your screen with your camera in a corner bubble. Saved to your device, no upload.', runs: 'browser', pop: 1, who: '6937857' }),
+  t({ status: 'live', slug: 'screen-recorder', name: 'Screen + Webcam Recorder', cat: 'record', desc: 'Record your screen with your camera in a corner bubble. Saved to your device, no upload.', runs: 'browser', pop: 1, who: '6937857' }),
   t({ slug: 'teleprompter', name: 'Teleprompter', cat: 'record', desc: 'Your script scrolls as you speak and sits right under the camera, so you never look away.', runs: 'browser', pop: 5 }),
   t({ slug: 'video-message', name: 'Video Message Recorder', cat: 'record', desc: 'Record a quick video and share it with a link. Great for updates, intros and video CVs.', runs: 'ai', who: '4458423' }),
   t({ slug: 'multi-angle', name: 'Multi-angle Recorder', cat: 'record', desc: 'Record your laptop camera and up to two phones at once, perfectly in sync.', runs: 'browser', fresh: true, who: '6325968' }),

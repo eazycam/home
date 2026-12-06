@@ -125,3 +125,38 @@
 .soon-note { margin-top: 22px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 10px; background: var(--accent-bg); color: var(--accent); font-size: var(--fs-small); font-weight: 500; }
 .tool-app-wrap { margin: 0 0 var(--sec); }
 .pro-card .btn[disabled] { opacity: .55; cursor: not-allowed; }
+
+/* =====================================================================
+   Working tools: shared layout (settings panel + stage)
+   ===================================================================== */
+.tool { display: grid; grid-template-columns: 300px 1fr; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); overflow: hidden; }
+.tool-panel { padding: 22px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 16px; background: var(--bg-soft); }
+.tool-group { border: 0; display: grid; gap: 10px; }
+.tool-group legend { font-size: var(--fs-micro); font-weight: 500; color: var(--text-3); margin-bottom: 8px; text-transform: uppercase; letter-spacing: .05em; }
+.check { display: flex; align-items: center; gap: 10px; font-size: var(--fs-small); cursor: pointer; }
+.check input { width: 16px; height: 16px; accent-color: var(--green); }
+.tool-field { display: grid; gap: 6px; font-size: var(--fs-micro); font-weight: 500; color: var(--text-3); }
+.tool-field select, .tool-field input, .tool-field textarea { font: inherit; font-size: var(--fs-small); color: var(--text); height: 38px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--card); }
+.tool-field textarea { height: auto; padding: 10px; line-height: 1.5; }
+.tool-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tool-note { font-size: var(--fs-micro); color: var(--text-3); line-height: 1.5; }
+.tool-stage { padding: 22px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.tool-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tool-msg { font-size: var(--fs-small); color: #C2410C; min-height: 1em; }
+.tool-msg:empty { display: none; }
+input:disabled + *, .check:has(input:disabled) { opacity: .5; cursor: not-allowed; }
+
+/* Screen recorder */
+.sr-view { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #0c0f0d; }
+.sr-canvas, .sr-result { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0c0f0d; }
+.sr-empty { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 6px; padding: 24px; color: #A3ADA7; font-size: var(--fs-small); }
+.sr-empty b { color: #ECF0ED; font-size: var(--fs-h3); font-weight: 500; }
+.sr-timer { font-family: var(--mono); font-size: var(--fs-small); display: inline-flex; align-items: center; gap: 8px; margin-right: auto; }
+.sr-timer::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #E5484D; animation: pulse 1.6s infinite; }
+.sr-stop { background: #E5484D; }
+.sr-stop:hover { background: #CC3A3F; }
+
+@media (max-width: 860px) {
+  .tool { grid-template-columns: 1fr; }
+  .tool-panel { border-right: 0; border-bottom: 1px solid var(--line); }
+}
