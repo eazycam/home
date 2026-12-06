@@ -4,5 +4,5 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://eazycam.app',
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: page => !/\/(overlay|scene-output)\//.test(page) })],   // OBS output pages stay out of search
 });

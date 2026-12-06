@@ -43,7 +43,7 @@ export const TOOLS: Tool[] = [
   t({ slug: 'slides-presenter', name: 'Slides + You Presenter', cat: 'record', desc: 'Appear over your slides, cut out from your background, and record or present live.', runs: 'browser', pop: 7, who: '6325968' }),
   t({ slug: 'podcast-recorder', name: 'Remote Podcast Recorder', cat: 'record', desc: 'Each guest records locally in full quality. No more choppy internet audio.', runs: 'ai', who: '36917956' }),
   t({ slug: 'background-blur', name: 'Background Blur & Replace', cat: 'look', desc: 'Blur your room or swap it for any image, live, with no green screen.', runs: 'browser', pop: 2, who: '7606041' }),
-  t({ slug: 'background-maker', name: 'Virtual Background Maker', cat: 'look', desc: 'Make clean or branded backgrounds sized for Zoom, Teams and Google Meet.', runs: 'browser' }),
+  t({ status: 'live', slug: 'background-maker', name: 'Virtual Background Maker', cat: 'look', desc: 'Make clean or branded backgrounds sized for Zoom, Teams and Google Meet.', runs: 'browser' }),
   t({ slug: 'ai-headshot', name: 'AI Headshot Generator', cat: 'look', desc: 'Take one selfie and get professional headshots in the style you pick.', runs: 'ai', pop: 3, who: '27086823' }),
   t({ slug: 'eye-contact', name: 'Eye Contact Fix', cat: 'look', desc: 'Corrects your gaze so you look into the camera while reading notes.', runs: 'browser', who: '7582781' }),
   t({ slug: 'auto-framing', name: 'Auto-framing', cat: 'look', desc: 'Keeps you centred in the shot as you move, like Center Stage.', runs: 'browser', fresh: true, who: '4126695' }),
@@ -62,10 +62,10 @@ export const TOOLS: Tool[] = [
   t({ slug: 'auto-reframe', name: 'Auto Reframe to 9:16', cat: 'grow', desc: 'Makes any video vertical and keeps faces in frame, not just the middle.', runs: 'browser', who: '9897984' }),
   t({ slug: 'thumbnail-maker', name: 'Thumbnail Maker', cat: 'grow', desc: 'Cut yourself out of a frame and drop into bold YouTube thumbnail templates.', runs: 'browser', who: '4126695' }),
   t({ slug: 'reaction-maker', name: 'Reaction & Side-by-side', cat: 'grow', desc: 'Put yourself next to any clip in duet, corner or split layouts.', runs: 'browser', who: '3760809' }),
-  t({ slug: 'obs-overlays', name: 'OBS Stream Overlays', cat: 'live', desc: 'Lower-thirds, “starting soon” screens and camera frames, ready for OBS.', runs: 'browser', who: '3930070' }),
+  t({ status: 'live', slug: 'obs-overlays', name: 'OBS Stream Overlays', cat: 'live', desc: 'Lower-thirds, “starting soon” screens and camera frames, ready for OBS.', runs: 'browser', who: '3930070' }),
   t({ slug: 'name-tag', name: 'Live Name Tag for Calls', cat: 'live', desc: 'Show your name, role and logo on your camera in Zoom, Meet and Teams.', runs: 'browser', fresh: true, who: '12912109' }),
   t({ slug: 'live-captions', name: 'Live Captions on Camera', cat: 'live', desc: 'Captions burned into your video feed as you speak, including Hinglish.', runs: 'browser', fresh: true, who: '6937693' }),
-  t({ slug: 'scene-switcher', name: 'Countdown & Scene Switcher', cat: 'live', desc: 'Starting-soon countdowns, BRB and ending scenes, from one browser tab.', runs: 'browser' }),
+  t({ status: 'live', slug: 'scene-switcher', name: 'Countdown & Scene Switcher', cat: 'live', desc: 'Starting-soon countdowns, BRB and ending scenes, from one browser tab.', runs: 'browser' }),
   t({ slug: 'document-camera', name: 'Phone Document Camera', cat: 'live', desc: 'Show papers and books on a call, straightened and sharp, from your phone.', runs: 'browser', fresh: true, who: '6325952' }),
 ];
 

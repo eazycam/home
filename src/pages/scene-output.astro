@@ -1,0 +1,17 @@
+---
+import Bare from '../layouts/Bare.astro';
+import { SCENE_CSS } from '../tools/scene-switcher/render';
+---
+<Bare title="Eazycam scene">
+  <div id="out" style="position:fixed;inset:0"></div>
+  <style is:inline set:html={SCENE_CSS} />
+  <script>
+    import { fromParams, sceneHtml, type SceneState } from '../tools/scene-switcher/render';
+    // Starts from the link (for OBS), then follows the control page live when opened from it (same browser).
+    let state: SceneState = fromParams(new URLSearchParams(location.search));
+    const out = document.getElementById('out')!;
+    const draw = () => (out.innerHTML = sceneHtml(state));
+    new BroadcastChannel('ez-scenes').onmessage = e => { state = e.data; draw(); };
+    draw(); setInterval(() => { if (state.endsAt) draw(); }, 250);
+  </script>
+</Bare>

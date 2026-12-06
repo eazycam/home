@@ -1,0 +1,16 @@
+---
+import Bare from '../layouts/Bare.astro';
+import { OVERLAY_CSS } from '../tools/obs-overlays/render';
+---
+<Bare title="Eazycam overlay">
+  <div class="ovl-stage" id="stage"></div>
+  <style is:inline set:html={OVERLAY_CSS + '.ovl-stage{transform-origin:0 0}'} />
+  <script>
+    import { fromParams, overlayHtml } from '../tools/obs-overlays/render';
+    const stage = document.getElementById('stage')!;
+    stage.innerHTML = overlayHtml(fromParams(new URLSearchParams(location.search)));
+    // OBS uses 1920 × 1080; any other window size scales to fit.
+    const fit = () => (stage.style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`);
+    fit(); addEventListener('resize', fit);
+  </script>
+</Bare>

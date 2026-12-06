@@ -9,3 +9,10 @@ test('robots.txt points at the sitemap', async ({ request }) => {
   expect(await (await request.get('/robots.txt')).text()).toContain('https://eazycam.app/sitemap-index.xml');
   expect((await request.get('/sitemap-index.xml')).status()).toBe(200);
 });
+
+test('OBS output pages stay out of the sitemap', async ({ request }) => {
+  const xml = await (await request.get('/sitemap-0.xml')).text();
+  expect(xml).toContain('/tools/obs-overlays/');
+  expect(xml).not.toContain('/overlay/');
+  expect(xml).not.toContain('/scene-output/');
+});
