@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Faq from '../components/Faq.astro';
+const items = [{"q": "Is Eazycam really free?", "a": "Yes! Eazycam is free for personal use. You can use it for Zoom, Discord, OBS, and other applications without any watermarks or time limits."}, {"q": "Does it work with Mac and Linux?", "a": "Currently, the Eazycam desktop client is available for Windows 10/11. Support for macOS and Linux is on our roadmap and will be released soon."}, {"q": "Can I connect via USB?", "a": "Absolutely. USB connection provides the lowest latency and most stable connection. Simply enable USB Debugging on your Android device and connect it to your PC."}, {"q": "Why is the video lagging?", "a": "Lag is usually caused by network interface/interference on WiFi. For best results, use a 5GHz band WiFi or connect via USB cable. Also ensure your PC meets the minimum requirements."}, {"q": "Which apps are supported?", "a": "Eazycam creates a virtual webcam device that works with almost any Windows application like Zoom, Microsoft Teams, Discord, Skype, OBS Studio, Slack, and Google Meet."}];
+const jsonLd = [{ '@type': 'FAQPage', mainEntity: items.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+---
+<Base title="Frequently asked questions · Eazycam" description="Answers to common questions about Eazycam: price, supported apps, USB, lag and platforms." jsonLd={jsonLd}>
+  <main class="page on">
+    <div class="rail legal">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'FAQ' }]} />
+      <h1 class="title">Frequently asked questions</h1>
+      <p class="lead" style="margin-top:12px">Still stuck? <a class="link" style="font-size:inherit" href="/contact/">Contact us</a>.</p>
+      <div style="margin-top:32px"><Faq items={items} /></div>
+    </div>
+  </main>
+</Base>

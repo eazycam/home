@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+<Base title="Privacy Policy · Eazycam" description="How Eazycam handles your information in the phone app, the Windows app and on this website.">
+  <main class="page on">
+    <div class="rail legal">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Privacy' }]} />
+      <h1 class="title">Privacy Policy</h1>
+      <div class="legal-body" set:html={"<p>Last Updated: December 6, 2025</p><h2>1. Introduction</h2><p>At Eazycam, we believe your video feed belongs to you. This Privacy Policy explains how Eazycam (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) handles your information when you use our mobile application and desktop client.</p><h2>2. Data We Do Not Collect</h2><p><strong>We do not record, store, or transmit your video or audio stream to our servers.</strong></p><p>Eazycam operates strictly over your local network (LAN) or via USB connection. The video data flows directly from your phone to your computer. It never touches the internet or a cloud server.</p><h2>3. Device Permissions</h2><p>To function, the app requires specific permissions on your mobile device:</p><ul><li><strong>Camera:</strong> Required to capture video. This data is streamed instantly to your connected PC client.</li><li><strong>Microphone:</strong> Required if you choose to use your phone as a PC microphone.</li><li><strong>Local Network:</strong> Required to discover and connect to your computer wirelessly.</li></ul><h2>4. Analytics</h2><p>We may collect anonymous, aggregated usage data to help us improve the app stability. This includes crash reports and connection success rates. This data is stripped of all personal identifiers before being sent to our analytics provider.</p><h2>5. Third-Party Services</h2><p>Once the video feed reaches your computer, it acts as a standard webcam driver. Any video you broadcast to third-party applications (like Zoom, Discord, or OBS) is subject to the privacy policies of those respective applications.</p><h2>6. Contact Us</h2><p>If you have questions about your privacy, please contact us at <a href=\"mailto:eazycam.app@gmail.com\">eazycam.app@gmail.com</a>. </p>"} />
+    </div>
+  </main>
+</Base>

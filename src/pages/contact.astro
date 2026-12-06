@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+<Base title="Contact · Eazycam" description="Get help with Eazycam, report a bug, or talk to us about a partnership.">
+  <main class="page on">
+    <div class="rail legal">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
+      <h1 class="title">Get in Touch</h1>
+      <p class="lead" style="margin-top:12px">Having trouble with the app? Found a bug? Let us know.</p>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div><h2 class="h3">Email support</h2><p class="small">For general questions and technical help: <a class="link" href="mailto:eazycam.app@gmail.com">eazycam.app@gmail.com</a></p></div>
+          <div><h2 class="h3">Business</h2><p class="small">For partnerships: <a class="link" href="mailto:eazycam.app@gmail.com">eazycam.app@gmail.com</a></p></div>
+        </div>
+        <form id="contact-form" class="contact-form">
+          <input type="hidden" name="access_key" value="1588f3d7-48cf-4586-a86d-c1649a8bd053" />
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+          <label>Name<input type="text" name="name" placeholder="Your name" required /></label>
+          <label>Email address<input type="email" name="email" placeholder="you@example.com" required /></label>
+          <label>Subject<input type="text" name="subject" placeholder="I can’t connect over Wi-Fi…" required /></label>
+          <label>Message<textarea name="message" rows="6" placeholder="Describe your issue in detail…" required></textarea></label>
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <p id="result" class="small" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </main>
+  <script>
+    document.addEventListener('astro:page-load', () => {
+      const form = document.querySelector<HTMLFormElement>('#contact-form');
+      if (!form || form.dataset.bound) return;
+      form.dataset.bound = '1';
+      const result = document.querySelector<HTMLElement>('#result')!;
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+        btn.disabled = true; btn.textContent = 'Sending…'; result.textContent = '';
+        try {
+          const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+          const json = await res.json();
+          if (res.ok) { (window as any).dropplink?.track('contact_submitted'); location.href = '/success/'; return; }
+          result.textContent = json.message || 'Something went wrong. Please try again.';
+        } catch { result.textContent = 'Couldn’t send. Check your connection and try again.'; }
+        btn.disabled = false; btn.textContent = 'Send message';
+      });
+    });
+  </script>
+</Base>

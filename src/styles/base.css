@@ -100,3 +100,22 @@ table { border-collapse: collapse; width: 100%; }
 
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .8s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
+
+/* Legal and support pages */
+.legal { max-width: 760px; padding-top: 8px; }
+.legal .title { margin-top: 28px; }
+.legal-body { margin-top: 24px; color: var(--text-2); }
+.legal-body h2 { font-size: 22px; font-weight: 500; color: var(--text); letter-spacing: -.01em; margin: 36px 0 10px; }
+.legal-body h3 { font-size: var(--fs-h3); font-weight: 500; color: var(--text); margin: 24px 0 8px; }
+.legal-body p, .legal-body li { font-size: var(--fs-body); line-height: 1.65; }
+.legal-body p + p { margin-top: 12px; }
+.legal-body ul, .legal-body ol { padding-left: 22px; margin: 10px 0; display: grid; gap: 6px; }
+.legal-body a { color: var(--accent); }
+.contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; margin-top: 36px; }
+.contact-info { display: grid; gap: 24px; align-content: start; }
+.contact-info .small { margin-top: 6px; }
+.contact-form { display: grid; gap: 16px; padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.contact-form label { display: grid; gap: 6px; font-size: var(--fs-small); font-weight: 500; }
+.contact-form input, .contact-form textarea { font: inherit; font-weight: 400; font-size: var(--fs-ui); padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg); color: var(--text); }
+.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px var(--accent-bg); }
+@media (max-width: 720px) { .contact-grid { grid-template-columns: 1fr; } }
