@@ -42,7 +42,7 @@ export const TOOLS: Tool[] = [
   t({ status: 'live', slug: 'overhead-cam', name: 'Overhead Hands Cam', cat: 'record', desc: 'Point your phone down at the desk for teaching, cooking, crafts or handwriting.', runs: 'browser', fresh: true }),
   t({ slug: 'slides-presenter', name: 'Slides + You Presenter', cat: 'record', desc: 'Appear over your slides, cut out from your background, and record or present live.', runs: 'browser', pop: 7, who: '6325968' }),
   t({ slug: 'podcast-recorder', name: 'Remote Podcast Recorder', cat: 'record', desc: 'Each guest records locally in full quality. No more choppy internet audio.', runs: 'ai', who: '36917956' }),
-  t({ slug: 'background-blur', name: 'Background Blur & Replace', cat: 'look', desc: 'Blur your room or swap it for any image, live, with no green screen.', runs: 'browser', pop: 2, who: '7606041' }),
+  t({ status: 'live', slug: 'background-blur', name: 'Background Blur & Replace', cat: 'look', desc: 'Blur your room or swap it for any image, live, with no green screen.', runs: 'browser', pop: 2, who: '7606041' }),
   t({ status: 'live', slug: 'background-maker', name: 'Virtual Background Maker', cat: 'look', desc: 'Make clean or branded backgrounds sized for Zoom, Teams and Google Meet.', runs: 'browser' }),
   t({ slug: 'ai-headshot', name: 'AI Headshot Generator', cat: 'look', desc: 'Take one selfie and get professional headshots in the style you pick.', runs: 'ai', pop: 3, who: '27086823' }),
   t({ slug: 'eye-contact', name: 'Eye Contact Fix', cat: 'look', desc: 'Corrects your gaze so you look into the camera while reading notes.', runs: 'browser', who: '7582781' }),
