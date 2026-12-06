@@ -102,24 +102,57 @@ export function mount(root: HTMLElement) {
     } else stopVoice();
   };
 
-  // Voice-follow: match the last few words heard against the script, then bring that line to the reading mark.
+  // Voice-follow. Each word heard moves a pointer forward if it appears within the next few script words, so a
+  // misheard or half-finished word is simply skipped instead of stopping everything. Final results lock the pointer
+  // in; interim results move it tentatively, so the prompter reacts while you're still mid-sentence.
+  const LOOKAHEAD = 6;
+  const align = (from: number, heard: string[]) => {
+    let at = from;
+    for (const h of heard) {
+      for (let k = at; k < Math.min(words.length, at + LOOKAHEAD); k++) {
+        if (words[k].w === h || (h.length > 3 && words[k].w.startsWith(h))) { at = k + 1; break; }
+      }
+    }
+    return at;
+  };
+  // Catch-up: if three heard words in a row appear further down (you skipped a line, or a stretch was missed), jump there.
+  const resync = (from: number, heard: string[]) => {
+    const hit = (k: number, h: string) => words[k] && (words[k].w === h || (h.length > 3 && words[k].w.startsWith(h)));
+    // Try the last three words, then the three before the last (the newest word is often still half-heard).
+    for (const tail of [heard.slice(-3), heard.slice(-4, -1)]) {
+      if (tail.length < 3) continue;
+      for (let k = from; k < Math.min(words.length - 2, from + 250); k++) if (tail.every((h, j) => hit(k + j, h))) return k + 3;
+    }
+    return from;
+  };
+  let locked = 0;
+  const follow = (t: number) => {
+    if (!playing || !recog) return;
+    const target = words[Math.min(spoken, words.length - 1)]?.el;
+    if (target) {
+      const goal = target.offsetTop - scroller.clientHeight * 0.35, d = goal - scroller.scrollTop;
+      if (Math.abs(d) > 0.5) scroller.scrollTop += d * 0.18;   // eased, continuous; never restarts an animation
+    }
+    raf = requestAnimationFrame(follow);
+  };
   const startVoice = () => {
     if (!Speech) return;
     recog = new Speech();
     recog.continuous = true; recog.interimResults = true; recog.lang = document.documentElement.lang || 'en-IN';
+    locked = spoken;
     recog.onresult = (e: any) => {
-      const heard = Array.from(e.results as ArrayLike<any>).slice(e.resultIndex).map(r => r[0].transcript).join(' ').split(/\s+/).map(norm).filter(Boolean).slice(-4);
-      if (!heard.length) return;
-      for (let i = spoken; i < Math.min(words.length, spoken + 40); i++) {
-        if (heard.every((h, k) => words[i + k]?.w === h)) { spoken = i + heard.length; break; }
+      let at = locked;
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const r = e.results[i], heard = String(r[0].transcript).split(/\s+/).map(norm).filter(Boolean);
+        at = Math.max(align(at, heard), resync(at, heard));
+        if (r.isFinal) locked = at;
       }
-      const target = words[Math.min(spoken, words.length - 1)]?.el;
-      words.forEach((w, k) => w.el.classList.toggle('said', k < spoken));
-      if (target) scroller.scrollTo({ top: target.offsetTop - scroller.clientHeight * 0.35, behavior: 'smooth' });
+      if (at !== spoken) { spoken = at; words.forEach((w, k) => w.el.classList.toggle('said', k < spoken)); }
     };
-    recog.onerror = (e: any) => { if (e.error === 'not-allowed') { msg.textContent = 'Microphone access was blocked. Allow it in the address bar, or turn off Follow my voice to auto-scroll.'; setPlaying(false); } };
-    recog.onend = () => { if (playing && input('voice').checked) try { recog.start(); } catch { /* already restarting */ } };
+    recog.onerror = (e: any) => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { msg.textContent = 'Microphone access was blocked. Allow it in the address bar, or turn off Follow my voice to auto-scroll.'; setPlaying(false); } };
+    recog.onend = () => { if (playing && recog) try { recog.start(); } catch { /* already restarting */ } };
     try { recog.start(); status.textContent = 'Listening…'; } catch { /* ignore double start */ }
+    raf = requestAnimationFrame(follow);
   };
   const stopVoice = () => { if (recog) { recog.onend = null; try { recog.stop(); } catch { /* not started */ } recog = null; } };
 
@@ -137,16 +170,30 @@ export function mount(root: HTMLElement) {
   input('mirror').addEventListener('change', e => { s.mirror = (e.target as HTMLInputElement).checked; style(); save(); });
   input('voice').addEventListener('change', () => { if (playing) { setPlaying(false); setPlaying(true); } });
   playBtn.addEventListener('click', () => setPlaying(!playing));
-  $('[data-act="top"]').addEventListener('click', () => { scroller.scrollTop = 0; spoken = 0; words.forEach(w => w.el.classList.remove('said')); status.textContent = ''; });
+  const goTop = () => { scroller.scrollTop = 0; spoken = 0; locked = 0; words.forEach(w => w.el.classList.remove('said')); status.textContent = ''; };
+  $('[data-act="top"]').addEventListener('click', goTop);
   const full = () => (document.fullscreenElement ? document.exitFullscreen() : screen.requestFullscreen?.())?.catch?.(() => {});
   $('[data-act="full"]').addEventListener('click', full);
 
-  // Keyboard shortcuts work while the prompter (or the page around it) has focus, but never while typing the script.
-  root.addEventListener('keydown', e => {
-    if ((e.target as Element).matches('textarea, input[type="range"], select')) return;
-    if (e.key === ' ') { e.preventDefault(); setPlaying(!playing); }
-    else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); s.speed = Math.min(10, Math.max(1, s.speed + (e.key === 'ArrowUp' ? 1 : -1))); input('speed').value = String(s.speed); style(); save(); }
-    else if (e.key.toLowerCase() === 'r') { scroller.scrollTop = 0; }
-    else if (e.key.toLowerCase() === 'f') { full(); }
-  });
+  // Keyboard shortcuts work anywhere on the page (and in full screen), but never while typing in a field.
+  const onKey = (e: KeyboardEvent) => {
+    if (!root.isConnected) { document.removeEventListener('keydown', onKey); return; }
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    // Only take over keys like Space while the prompter is on screen (or full screen), so the rest of the page scrolls normally.
+    const r = screen.getBoundingClientRect();
+    const inTool = root.contains(document.activeElement);
+    if (!inTool && !document.fullscreenElement && (r.bottom < innerHeight * 0.2 || r.top > innerHeight * 0.8)) return;
+    const t = e.target as Element;
+    if (t.matches('textarea, input:not([type="checkbox"]), select, [contenteditable="true"]')) return;
+    const k = e.key.toLowerCase();
+    if (k === ' ') {
+      e.preventDefault();   // also stops a focused button or checkbox from "clicking" a second time
+      setPlaying(!playing);
+    } else if (k === 'arrowup' || k === 'arrowdown') {
+      e.preventDefault();
+      s.speed = Math.min(10, Math.max(1, s.speed + (k === 'arrowup' ? 1 : -1))); input('speed').value = String(s.speed); style(); save();
+    } else if (k === 'r') { goTop(); }
+    else if (k === 'f') { full(); }
+  };
+  document.addEventListener('keydown', onKey);
 }
