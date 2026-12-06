@@ -56,7 +56,7 @@ export const TOOLS: Tool[] = [
   t({ slug: 'video-compressor', name: 'Video Compressor', cat: 'edit', desc: 'Shrink videos for WhatsApp, Discord or email without losing quality.', runs: 'browser', who: '6964860' }),
   t({ slug: 'video-converter', name: 'Trim, Convert & GIF', cat: 'edit', desc: 'Trim clips and convert between MP4, MOV, WebM and GIF.', runs: 'browser', who: '34225007' }),
   t({ slug: 'transcript-summary', name: 'Transcript & Summary', cat: 'edit', desc: 'Turn a meeting or lecture recording into a transcript and clear notes.', runs: 'ai' }),
-  t({ slug: 'photo-bg-remover', name: 'Photo Background Remover', cat: 'edit', desc: 'Cut out people and objects into a clean transparent PNG.', runs: 'browser', who: '7606041' }),
+  t({ status: 'live', slug: 'photo-bg-remover', name: 'Photo Background Remover', cat: 'edit', desc: 'Cut out people and objects into a clean transparent PNG.', runs: 'browser', who: '7606041' }),
   t({ slug: 'video-bg-remover', name: 'Video Background Remover', cat: 'edit', desc: 'Remove the background from any video, no green screen needed.', runs: 'browser', who: '7676409' }),
   t({ slug: 'shorts-clipper', name: 'Long Video to Shorts', cat: 'grow', desc: 'Finds the best moments in a long video and turns them into captioned Shorts.', runs: 'ai', pop: 8, who: '36917956' }),
   t({ slug: 'auto-reframe', name: 'Auto Reframe to 9:16', cat: 'grow', desc: 'Makes any video vertical and keeps faces in frame, not just the middle.', runs: 'browser', who: '9897984' }),

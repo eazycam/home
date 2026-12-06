@@ -2,10 +2,10 @@
 // background is blurred, replaced with an image or a colour. Record it, take a snapshot, or pop it out to share.
 // The model and its engine load from public CDNs the first time; your video never leaves the device.
 import { recordUse } from '../shared/trial';
+import { loadVision } from '../shared/vision';
 import { describeMediaError, downloadName, formatTime, pickRecorderType } from '../shared/media';
 import { listCameras } from '../shared/warp';
 
-const MP_VERSION = '0.10.22-rc.20250304';   // fallback engine version if the bundled one can't be resolved
 const MODEL = 'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite';
 type Mode = 'none' | 'blur' | 'image' | 'colour';
 const IMAGES = [{ name: 'Living room', src: '/img/room.jpg' }, { name: 'Green glow', grad: ['#1EA73F', '#0B3A1C'] }, { name: 'Dusk', grad: ['#F59E0B', '#7C3AED'] }, { name: 'Studio grey', grad: ['#E6EAE7', '#9AA4A0'] }];
@@ -59,9 +59,7 @@ export function mount(root: HTMLElement) {
   const loadModel = async () => {
     if (segmenter) return segmenter;
     status.textContent = 'Loading the person model…';
-    const vision = await import('@mediapipe/tasks-vision');
-    const version = (vision as any).version || MP_VERSION;
-    const files = await vision.FilesetResolver.forVisionTasks(`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${version}/wasm`).catch(() => vision.FilesetResolver.forVisionTasks(`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VERSION}/wasm`));
+    const { vision, files } = await loadVision();
     const make = (delegate: 'GPU' | 'CPU') => vision.ImageSegmenter.createFromOptions(files, { baseOptions: { modelAssetPath: MODEL, delegate }, runningMode: 'VIDEO', outputConfidenceMasks: true, outputCategoryMask: false });
     segmenter = await make('GPU').catch(() => make('CPU'));
     return segmenter;

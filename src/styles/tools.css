@@ -305,3 +305,17 @@ input:disabled + *, .check:has(input:disabled) { opacity: .5; cursor: not-allowe
 .bb-img { aspect-ratio: 16 / 10; border-radius: 6px; border: 2px solid transparent; cursor: pointer; padding: 0; }
 .bb-img.on { border-color: var(--green); }
 .bb-status { margin-left: auto; }
+
+/* Photo background remover */
+.seg3.seg-2 { grid-template-columns: 1fr 1fr; }
+.pr-drop { display: grid; place-content: center; gap: 6px; text-align: center; min-height: 300px; border: 2px dashed var(--line-strong); border-radius: 12px; background: var(--bg-soft); cursor: pointer; font-size: var(--fs-small); color: var(--text-3); transition: border-color .2s, background .2s; }
+.pr-drop b { color: var(--text); font-size: var(--fs-h3); font-weight: 500; }
+.pr-drop:hover, .pr-drop.over { border-color: var(--green); background: var(--accent-bg); }
+.pr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.pr-grid figure { margin: 0; display: grid; gap: 6px; }
+.pr-grid figcaption { font-size: var(--fs-micro); color: var(--text-3); }
+.pr-src, .pr-out { width: 100%; height: auto; display: block; border-radius: 10px; }
+.pr .seg3 ~ * .pr-src, .pr-src { cursor: crosshair; }
+.pr-checker { border-radius: 10px; background: repeating-conic-gradient(#e6e9e7 0 25%, #fff 0 50%) 0 0 / 18px 18px; }
+[data-theme="dark"] .pr-checker { background: repeating-conic-gradient(#1c211e 0 25%, #121614 0 50%) 0 0 / 18px 18px; }
+@media (max-width: 860px) { .pr-grid { grid-template-columns: 1fr; } }
