@@ -1,0 +1,21 @@
+---
+import { TOOLS, CATS, popular } from '../../data/tools';
+import ToolCard from '../ToolCard.astro';
+// Every card is rendered once; the tabs show "Popular" or the first six of a category.
+const pop = popular().slice(0, 6).map(t => t.slug);
+---
+<section class="sec soft">
+  <div class="rail">
+    <div class="head-row">
+      <div class="head"><span class="eyebrow">Beyond the call</span><h2 class="h2">Everything else you do on camera, in one place.</h2><p class="lead">Once your phone is your camera, the rest gets easier too. Record, look your best, edit and go live with {TOOLS.length} tools that run in your browser.</p></div>
+      <a class="link" href="/tools/">Browse all {TOOLS.length} tools →</a>
+    </div>
+    <div class="tabs" id="homeTabs" style="margin-bottom:24px">
+      <button class="on" data-cat="popular">Popular</button>
+      {Object.entries(CATS).map(([k, c]) => <button data-cat={k}>{c.name}</button>)}
+    </div>
+    <div class="cards" id="homeCards" data-popular={pop.join(' ')}>
+      {[...pop.map(s => TOOLS.find(t => t.slug === s)!), ...TOOLS.filter(t => !pop.includes(t.slug))].map(t => <div class="card-slot" data-slug={t.slug} data-cat={t.cat} hidden={!pop.includes(t.slug)}><ToolCard tool={t} /></div>)}
+    </div>
+  </div>
+</section>

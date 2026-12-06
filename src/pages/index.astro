@@ -1,4 +1,29 @@
 ---
-import Base from "../layouts/Base.astro";
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import Strip from '../components/home/Strip.astro';
+import Numbers from '../components/home/Numbers.astro';
+import Problem from '../components/home/Problem.astro';
+import Setup from '../components/home/Setup.astro';
+import Reliability from '../components/home/Reliability.astro';
+import Moments from '../components/home/Moments.astro';
+import ToolsTeaser from '../components/home/ToolsTeaser.astro';
+import Download from '../components/home/Download.astro';
+import HomeFaq from '../components/home/HomeFaq.astro';
+import { SITE } from '../data/site';
+
+const jsonLd = [
+  { '@type': 'Organization', name: 'Eazycam', url: SITE.url },
+  { '@type': 'SoftwareApplication', name: 'Eazycam', applicationCategory: 'MultimediaApplication', operatingSystem: 'Android, Windows', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, description: 'Use your Android phone as a 1080p webcam for your Windows PC over Wi-Fi or USB.' },
+  { '@type': 'FAQPage', mainEntity: [
+    { '@type': 'Question', name: 'Is Eazycam free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. You can download Eazycam and use it in 1080p without paying.' } },
+    { '@type': 'Question', name: 'Does it work with Zoom, Google Meet and Teams?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Eazycam adds a camera called “Eazycam” to Windows. Any app that lets you choose a camera can use it, including Zoom, Google Meet, Microsoft Teams, Discord and OBS Studio.' } },
+  ] },
+];
 ---
-<Base title="Eazycam: Use your phone as a webcam for PC" description="Placeholder"><main class="page on"><div class="rail sec"><h1 class="display">Eazycam</h1></div></main></Base>
+<Base title="Eazycam: Use your phone as a webcam for PC" description={SITE.description} jsonLd={jsonLd}>
+  <main class="page on" id="page-home">
+    <Hero /><Strip /><Numbers /><Problem /><Setup /><Reliability /><Moments /><ToolsTeaser /><Download /><HomeFaq />
+  </main>
+  <script>import '../scripts/home.ts';</script>
+</Base>

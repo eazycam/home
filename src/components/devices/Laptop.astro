@@ -1,0 +1,5 @@
+---
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<div class:list={['dev-book', cls]}><img src="/frames/book-shadow.png" alt="" /><img src="/frames/book-back.png" alt="" /><div class="fit" data-w="1100" data-h="650"><div class="fit-in"><slot /></div></div><img class="glare" src="/frames/book-fore.png" alt="" /></div>

@@ -1,0 +1,33 @@
+---
+import Phone from "../devices/Phone.astro";
+import PhoneLive from "../devices/PhoneLive.astro";
+import Laptop from "../devices/Laptop.astro";
+import DeskApp from "../devices/DeskApp.astro";
+---
+<section class="hero" id="hero">
+    <div class="rail">
+      <div class="hero-copy">
+        <div class="live" data-stat-line hidden><span class="pulse"></span><span><b class="num" data-stat="phonesLive"></b> phones streaming right now</span></div>
+        <h1 class="display">Your phone is the best camera you own.<br><span class="muted">Now it’s your webcam.</span></h1>
+        <p class="lead">Eazycam turns your Android phone into a sharp 1080p webcam for your Windows PC. Connect over Wi-Fi or USB, then pick “Eazycam” in Zoom, Meet, Teams or OBS.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/#download" ><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>Download for Windows</a>
+          <a class="btn btn-ghost" href="/#download" ><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3.5v17l9-8.5zM14 12.9l2.6 2.5L5.5 21.7zM14 11.1 5.5 2.3l11.1 6.3zM17.5 9.2l3 1.7c.7.4.7 1.8 0 2.2l-3 1.7-2.8-2.8z"/></svg>Get it on Android</a>
+        </div>
+        <div class="facts">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>Free in 1080p</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>No watermark</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>Set up in about a minute</span>
+        </div>
+      </div>
+      <div class="stage" aria-label="Eazycam running on a laptop, with a phone as the camera">
+        <div class="stage-in" id="stage">
+          <Laptop><DeskApp /></Laptop>
+          <Phone><PhoneLive /></Phone>
+          <div class="chip-card reveal" style="left:0;top:110px"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a14 14 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></svg></span><span><b>Pixel 7a connected</b>Wi-Fi · 12 ms delay</span></div>
+          <div class="chip-card reveal" style="left:24px;top:300px"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span><span><b>Camera: Eazycam</b>Selected in Zoom</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="field" aria-hidden="true"></div>
+  </section>

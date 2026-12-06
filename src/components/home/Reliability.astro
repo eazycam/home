@@ -1,0 +1,29 @@
+---
+import Phone from "../devices/Phone.astro";
+import PhoneLive from "../devices/PhoneLive.astro";
+---
+<section class="darkband sec">
+    <div class="rail">
+      <div>
+        <span class="eyebrow">Built for real calls</span>
+        <h2 class="h2" style="margin-top:12px">Made for the long meeting, not the demo.</h2>
+        <p class="lead" style="margin-top:14px;max-width:480px">Calls run for hours, Wi-Fi drops, the phone locks itself. Eazycam is built around all of that.</p>
+        <div class="feats">
+          <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10v4M10 10v4M14 10h2.5a1.5 1.5 0 0 1 0 3H14v-3z"/></svg><h3>1080p at 30 fps</h3><p>Sharp 16:9 video from your phone’s main camera.</p></div>
+          <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v12M8 7l4-4 4 4M7 15v3a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3v-3"/></svg><h3>USB without developer mode</h3><p>Plug in a cable for zero lag. No settings to unlock.</p></div>
+          <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg><h3>Reconnects by itself</h3><p>If Wi-Fi drops, the picture comes back on its own.</p></div>
+          <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>Keeps going when locked</h3><p>Lock the screen to save battery. The camera stays on.</p></div>
+          <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><h3>Pairs with a code</h3><p>Only the computer you paired can see your camera.</p></div>
+          <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3>Named “Eazycam” everywhere</h3><p>Shows up as its own camera in Zoom, Meet, Teams and OBS.</p></div>
+        </div>
+      </div>
+      <div class="feat-vis" data-fit-w="528" data-fit-h="540">
+        <Phone><PhoneLive /></Phone>
+        <div class="float reveal" style="left:236px;top:80px;width:280px"><div class="micro">Connection</div>
+          <div class="tl-row"><span class="t">10:02</span><i></i><span>Streaming over Wi-Fi</span></div>
+          <div class="tl-row"><span class="t">10:41</span><i class="w"></i><span>Wi-Fi dropped</span></div>
+          <div class="tl-row"><span class="t">10:41</span><i></i><span><b>Back in 2 s</b>, same call</span></div></div>
+        <div class="float reveal" style="left:236px;top:270px;width:280px"><div class="micro">Pair a new computer</div><div class="code">482 913</div><div class="micro" style="margin-top:4px">Expires in 2 minutes</div></div>
+      </div>
+    </div>
+  </section>

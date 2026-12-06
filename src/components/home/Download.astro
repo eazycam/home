@@ -1,0 +1,18 @@
+---
+import Phone from "../devices/Phone.astro";
+import PhoneLive from "../devices/PhoneLive.astro";
+import Laptop from "../devices/Laptop.astro";
+import DeskApp from "../devices/DeskApp.astro";
+---
+<section class="sec" id="download">
+    <div class="rail">
+      <div class="head" style="margin-bottom:40px"><span class="eyebrow">Download</span><h2 class="h2">Get Eazycam on both devices.</h2><p class="lead">Free in 1080p. You need the phone app and the computer app.</p></div>
+      <div class="dl-grid">
+        <div class="dl"><span class="eyebrow" style="color:var(--text-3)">Phone</span><h3>Eazycam for Android</h3><p class="small">The camera side. Runs on Android 8 and newer.</p><ul><li>Back or front camera</li><li>Wi-Fi or USB</li><li>Keeps streaming when locked</li></ul><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.eazycam.app" rel="noopener">Get it on Google Play</a>
+          <Phone class="art"><PhoneLive /></Phone></div>
+        <div class="dl"><span class="eyebrow" style="color:var(--text-3)">Computer</span><h3>Eazycam for Windows</h3><p class="small">Adds the “Eazycam” camera to Windows 10 and 11.</p><ul><li>Works in any app with a camera picker</li><li>About 30 MB</li><li>Signed installer</li></ul><a class="btn btn-primary" href="https://github.com/eazycam/home/releases/download/v0.1.0-beta/Eazycam.exe">Download for Windows</a>
+          <Laptop class="art"><DeskApp /></Laptop></div>
+      </div>
+      <div class="ask"><span class="small">Have a question? Ask your AI assistant about Eazycam.</span><div class="btns"><a class="btn btn-ghost" href="https://chatgpt.com/?q=What%20is%20Eazycam%20(eazycam.app)%3F" rel="noopener">ChatGPT</a><a class="btn btn-ghost" href="https://claude.ai/new?q=What%20is%20Eazycam%20(eazycam.app)%3F" rel="noopener">Claude</a><a class="btn btn-ghost" href="https://www.perplexity.ai/search?q=What%20is%20Eazycam%20(eazycam.app)%3F" rel="noopener">Perplexity</a><a class="btn btn-ghost" href="https://www.google.com/search?udm=50&q=What%20is%20Eazycam%20(eazycam.app)%3F" rel="noopener">Google AI</a></div></div>
+    </div>
+  </section>

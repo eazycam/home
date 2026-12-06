@@ -1,0 +1,21 @@
+---
+interface Props { link?: string }
+const { link = 'Wi-Fi · 12 ms' } = Astro.props;
+---
+<div class="ui desk">
+    <div class="wwin" style="left:36px;top:28px;width:1028px;height:560px">
+      <div class="wbar"><b>Eazycam</b><span class="ctl"><i>–</i><i>□</i><i>×</i></span></div>
+      <div class="ez">
+        <div class="ez-side">
+          <div><h6>Camera</h6><div class="devrow"><span class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div><b style="font-weight:500">Pixel 7a</b><small>Connected · {link}</small></div></div></div>
+          <div><h6>Video</h6><div class="kv"><span>Resolution</span><b>1080p</b></div><div class="kv"><span>Frame rate</span><b>30 fps</b></div><div class="kv"><span>Lens</span><b>Back · wide</b></div><div class="kv"><span>Mirror</span><b>Off</b></div></div>
+          <div><h6>Shows up as</h6><div class="kv" style="border:0"><span>Camera name</span><b>Eazycam</b></div></div>
+        </div>
+        <div class="ez-main">
+          <div class="feed"><span class="tag" style="left:14px;top:14px">● LIVE  1920 × 1080 · 30 fps</span></div>
+          <div class="ez-bar"><span>Ready in <b>Zoom</b>, <b>Meet</b>, <b>Teams</b> and <b>OBS</b></span><span class="pillg">Connected</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="taskbar"><i></i><i></i><i class="on"></i><i></i><span class="clock">9:41<br>05-12-2026</span></div>
+  </div>

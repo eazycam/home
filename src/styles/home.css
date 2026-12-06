@@ -207,3 +207,12 @@
 .bridge h2 { margin-top: 10px; }
 
 @media (max-width: 1080px) { .problem .rail { grid-template-columns: 1fr; } }
+
+/* Moments: scenes are server-rendered and stacked; only the active one shows */
+.mstage .mscene { position: absolute; inset: 0; opacity: 0; transform: scale(1.02); transition: opacity .6s var(--ease), transform .8s var(--ease); }
+.mstage .mscene.on { opacity: 1; transform: none; }
+.mstage .mscene .fit { position: absolute; inset: 0; opacity: 1; transform: none; }
+.msetup[hidden] { display: none; }
+/* Home teaser: card slots keep the grid flowing when tabs hide some */
+.card-slot { display: contents; }
+.card-slot[hidden] { display: none; }

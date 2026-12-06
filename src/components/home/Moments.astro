@@ -1,0 +1,33 @@
+---
+import { MOMENTS } from '../../data/moments';
+import { toolBySlug } from '../../data/tools';
+import ToolPreview from '../ToolPreview.astro';
+---
+<section class="sec moments" id="moments">
+  <div class="rail">
+    <div>
+      <span class="eyebrow">Made for your moments</span>
+      <h2 class="h2" style="margin-top:12px">What are you getting ready for?</h2>
+      <p class="lead" style="margin-top:14px">Pick one. We’ll show you the setup and the tools that make it go well.</p>
+      <div class="mlist" id="mlist" role="tablist">
+        {MOMENTS.map((m, i) => (
+          <button class:list={['mitem', { on: i === 0 }]} role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-m={i}>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={m.icon} /></span>
+            <span><b>{m.name}</b><span>{m.line}</span></span>
+          </button>
+        ))}
+      </div>
+    </div>
+    <div>
+      <div class="mstage" id="mstage">
+        {MOMENTS.map((m, i) => <div class:list={['mscene', { on: i === 0 }]} data-m={i}><ToolPreview tool={toolBySlug(m.scene)!} /></div>)}
+      </div>
+      {MOMENTS.map((m, i) => (
+        <div class="msetup" data-m={i} hidden={i !== 0}>
+          <div><h3>Your setup</h3><ul>{m.setup.map(x => <li>{x}</li>)}</ul></div>
+          <div><h3>Tools for this</h3><div class="chips">{m.tools.map(id => <a href={`/tools/${id}/`}>{toolBySlug(id)!.name} →</a>)}</div></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
