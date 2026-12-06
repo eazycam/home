@@ -177,3 +177,28 @@ input:disabled + *, .check:has(input:disabled) { opacity: .5; cursor: not-allowe
 .tool-field input[type="range"] { height: auto; padding: 0; border: 0; background: none; accent-color: var(--green); }
 .tool-note kbd { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 4px; background: var(--card); }
 @media (max-width: 720px) { .tp-screen { height: 380px; } }
+
+/* Segmented choice built from real radio buttons (keyboard and screen-reader friendly) */
+.seg3 { display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border-radius: 9px; background: var(--card); border: 1px solid var(--line); }
+.seg3 label { position: relative; display: grid; place-items: center; height: 32px; border-radius: 7px; font-size: var(--fs-micro); font-weight: 500; color: var(--text-2); cursor: pointer; text-align: center; }
+.seg3 input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.seg3 label:has(input:checked) { background: var(--text); color: var(--bg); }
+.seg3 label:has(input:focus-visible) { outline: 2px solid var(--green); outline-offset: 1px; }
+.chip-btn { height: 30px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line-strong); background: var(--card); font-size: var(--fs-micro); font-weight: 500; color: var(--text-2); }
+.chip-btn.on { border-color: var(--green); color: var(--accent); background: var(--accent-bg); }
+
+/* Ring light */
+.rl-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.rl-temp { background: linear-gradient(90deg, #FFB46B, #FFE4C2, #FFF6EC, #F2F5FF) !important; border-radius: 99px !important; height: 8px !important; }
+.rl-light { --rl-color: rgb(255, 228, 206); --rl-t: 22; position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #050605; transition: opacity .2s; container-type: size; }
+.rl-light::before { content: ""; position: absolute; inset: 0; transition: background .2s, box-shadow .2s; }
+.rl-light[data-shape="soft"]::before { background: var(--rl-color); }
+/* Ring: sized from the light area's shorter side (container units), so it always fits, in the preview and full screen */
+.rl-light[data-shape="ring"]::before { inset: 50% auto auto 50%; width: 90cqmin; height: 90cqmin; box-sizing: border-box; transform: translate(-50%, -50%); border-radius: 50%;
+  border: calc(var(--rl-t) * 0.9cqmin) solid var(--rl-color); filter: blur(calc(var(--rl-t) * .12cqmin)); }
+.rl-light[data-shape="edge"]::before { box-shadow: inset 0 0 0 calc(var(--rl-t) * 0.35cqmin) var(--rl-color), inset 0 0 calc(var(--rl-t) * 1.2cqmin) calc(var(--rl-t) * 0.5cqmin) var(--rl-color); }
+.rl-light:fullscreen, .rl-light.rl-faux { aspect-ratio: auto; border-radius: 0; cursor: pointer; }
+.rl-light.rl-faux { position: fixed; inset: 0; z-index: 1000; }
+.rl-hint { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 6px 12px; border-radius: 99px; background: rgba(0,0,0,.45); color: #fff; font-size: 12px; opacity: 0; transition: opacity .4s; pointer-events: none; }
+.rl-light:fullscreen .rl-hint, .rl-faux .rl-hint { opacity: 1; animation: rl-hint 3s forwards; }
+@keyframes rl-hint { 70% { opacity: 1; } 100% { opacity: 0; } }

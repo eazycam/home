@@ -47,7 +47,7 @@ export const TOOLS: Tool[] = [
   t({ slug: 'ai-headshot', name: 'AI Headshot Generator', cat: 'look', desc: 'Take one selfie and get professional headshots in the style you pick.', runs: 'ai', pop: 3, who: '27086823' }),
   t({ slug: 'eye-contact', name: 'Eye Contact Fix', cat: 'look', desc: 'Corrects your gaze so you look into the camera while reading notes.', runs: 'browser', who: '7582781' }),
   t({ slug: 'auto-framing', name: 'Auto-framing', cat: 'look', desc: 'Keeps you centred in the shot as you move, like Center Stage.', runs: 'browser', fresh: true, who: '4126695' }),
-  t({ slug: 'ring-light', name: 'Screen Ring Light', cat: 'look', desc: 'Turns a spare screen or tablet into a soft, adjustable light for your face.', runs: 'browser', fresh: true, who: '7594319' }),
+  t({ status: 'live', slug: 'ring-light', name: 'Screen Ring Light', cat: 'look', desc: 'Turns a spare screen or tablet into a soft, adjustable light for your face.', runs: 'browser', fresh: true, who: '7594319' }),
   t({ slug: 'interview-coach', name: 'Interview Practice Coach', cat: 'look', desc: 'Practise answers on camera and see your eye contact, filler words and pace.', runs: 'browser', who: '7793729' }),
   t({ slug: 'auto-subtitles', name: 'Auto Subtitles', cat: 'edit', desc: 'Accurate captions in English, Hindi and Hinglish, timed to every word.', runs: 'browser', pop: 4, who: '6325954' }),
   t({ slug: 'caption-styles', name: 'Animated Captions', cat: 'edit', desc: 'Bold, word-by-word captions made for Reels, Shorts and TikTok.', runs: 'browser', who: '17744150' }),
