@@ -4,6 +4,10 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "home",
   "compatibility_date": "2026-12-01",
+  // Build the Astro site before publishing, in case the Cloudflare project has no build command set.
+  "build": {
+    "command": "npm run build"
+  },
   "assets": {
     "directory": "./dist"
   },
