@@ -53,7 +53,7 @@ export const TOOLS: Tool[] = [
   t({ slug: 'caption-styles', name: 'Animated Captions', cat: 'edit', desc: 'Bold, word-by-word captions made for Reels, Shorts and TikTok.', runs: 'browser', who: '17744150' }),
   t({ slug: 'silence-remover', name: 'Silence & Filler Remover', cat: 'edit', desc: 'Cuts long pauses and “um”s automatically, so your video moves.', runs: 'browser', who: '9897984' }),
   t({ slug: 'voice-enhancer', name: 'Voice Enhancer', cat: 'edit', desc: 'Removes fan, traffic and echo, and makes any mic sound like a studio.', runs: 'browser', pop: 6 }),
-  t({ slug: 'video-compressor', name: 'Video Compressor', cat: 'edit', desc: 'Shrink videos for WhatsApp, Discord or email without losing quality.', runs: 'browser', who: '6964860' }),
+  t({ status: 'live', slug: 'video-compressor', name: 'Video Compressor', cat: 'edit', desc: 'Shrink videos for WhatsApp, Discord or email without losing quality.', runs: 'browser', who: '6964860' }),
   t({ slug: 'video-converter', name: 'Trim, Convert & GIF', cat: 'edit', desc: 'Trim clips and convert between MP4, MOV, WebM and GIF.', runs: 'browser', who: '34225007' }),
   t({ slug: 'transcript-summary', name: 'Transcript & Summary', cat: 'edit', desc: 'Turn a meeting or lecture recording into a transcript and clear notes.', runs: 'ai' }),
   t({ status: 'live', slug: 'photo-bg-remover', name: 'Photo Background Remover', cat: 'edit', desc: 'Cut out people and objects into a clean transparent PNG.', runs: 'browser', who: '7606041' }),
