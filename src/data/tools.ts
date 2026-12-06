@@ -38,8 +38,8 @@ export const TOOLS: Tool[] = [
   t({ status: 'live', slug: 'screen-recorder', name: 'Screen + Webcam Recorder', cat: 'record', desc: 'Record your screen with your camera in a corner bubble. Saved to your device, no upload.', runs: 'browser', pop: 1, who: '6937857' }),
   t({ status: 'live', slug: 'teleprompter', name: 'Teleprompter', cat: 'record', desc: 'Your script scrolls as you speak and sits right under the camera, so you never look away.', runs: 'browser', pop: 5 }),
   t({ slug: 'video-message', name: 'Video Message Recorder', cat: 'record', desc: 'Record a quick video and share it with a link. Great for updates, intros and video CVs.', runs: 'ai', who: '4458423' }),
-  t({ slug: 'multi-angle', name: 'Multi-angle Recorder', cat: 'record', desc: 'Record your laptop camera and up to two phones at once, perfectly in sync.', runs: 'browser', fresh: true, who: '6325968' }),
-  t({ slug: 'overhead-cam', name: 'Overhead Hands Cam', cat: 'record', desc: 'Point your phone down at the desk for teaching, cooking, crafts or handwriting.', runs: 'browser', fresh: true }),
+  t({ status: 'live', slug: 'multi-angle', name: 'Multi-angle Recorder', cat: 'record', desc: 'Record your laptop camera and up to two phones at once, perfectly in sync.', runs: 'browser', fresh: true, who: '6325968' }),
+  t({ status: 'live', slug: 'overhead-cam', name: 'Overhead Hands Cam', cat: 'record', desc: 'Point your phone down at the desk for teaching, cooking, crafts or handwriting.', runs: 'browser', fresh: true }),
   t({ slug: 'slides-presenter', name: 'Slides + You Presenter', cat: 'record', desc: 'Appear over your slides, cut out from your background, and record or present live.', runs: 'browser', pop: 7, who: '6325968' }),
   t({ slug: 'podcast-recorder', name: 'Remote Podcast Recorder', cat: 'record', desc: 'Each guest records locally in full quality. No more choppy internet audio.', runs: 'ai', who: '36917956' }),
   t({ slug: 'background-blur', name: 'Background Blur & Replace', cat: 'look', desc: 'Blur your room or swap it for any image, live, with no green screen.', runs: 'browser', pop: 2, who: '7606041' }),
@@ -66,7 +66,7 @@ export const TOOLS: Tool[] = [
   t({ slug: 'name-tag', name: 'Live Name Tag for Calls', cat: 'live', desc: 'Show your name, role and logo on your camera in Zoom, Meet and Teams.', runs: 'browser', fresh: true, who: '12912109' }),
   t({ slug: 'live-captions', name: 'Live Captions on Camera', cat: 'live', desc: 'Captions burned into your video feed as you speak, including Hinglish.', runs: 'browser', fresh: true, who: '6937693' }),
   t({ status: 'live', slug: 'scene-switcher', name: 'Countdown & Scene Switcher', cat: 'live', desc: 'Starting-soon countdowns, BRB and ending scenes, from one browser tab.', runs: 'browser' }),
-  t({ slug: 'document-camera', name: 'Phone Document Camera', cat: 'live', desc: 'Show papers and books on a call, straightened and sharp, from your phone.', runs: 'browser', fresh: true, who: '6325952' }),
+  t({ status: 'live', slug: 'document-camera', name: 'Phone Document Camera', cat: 'live', desc: 'Show papers and books on a call, straightened and sharp, from your phone.', runs: 'browser', fresh: true, who: '6325952' }),
 ];
 
 export const toolBySlug = (slug: string) => TOOLS.find(x => x.slug === slug);
