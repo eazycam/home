@@ -1,4 +1,88 @@
 ---
-import Base from "../layouts/Base.astro";
+import Base from '../layouts/Base.astro';
+import Phone from '../components/devices/Phone.astro';
+import PhoneLive from '../components/devices/PhoneLive.astro';
+import Laptop from '../components/devices/Laptop.astro';
+import DeskApp from '../components/devices/DeskApp.astro';
+
+const jsonLd = [
+  { '@type': 'SoftwareApplication', name: 'Eazycam', applicationCategory: 'MultimediaApplication', operatingSystem: 'Android 8+, Windows 10/11', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, description: 'Use your Android phone as a 1080p webcam for your Windows PC over Wi-Fi or USB. Works in Zoom, Google Meet, Teams, Discord and OBS.' },
+  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://eazycam.app/' }, { '@type': 'ListItem', position: 2, name: 'Eazycam', item: 'https://eazycam.app/eazycam/' }] },
+];
 ---
-<Base title="Eazycam for Android and Windows" description="Placeholder"><main class="page on"><div class="rail sec"><h1 class="title">Eazycam</h1></div></main></Base>
+<Base title="Eazycam: use your phone as a webcam for your PC" description="Eazycam sends your Android phone’s camera to your Windows PC in 1080p over Wi-Fi or USB, with no developer options. It shows up as a normal camera in Zoom, Meet, Teams and OBS." jsonLd={jsonLd}>
+<main class="page on" id="page-product">
+  <div class="rail">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Eazycam</nav>
+    <section class="p-hero">
+      <div>
+        <span class="eyebrow">Eazycam for Android + Windows</span>
+        <h1 class="title" style="margin-top:12px">Use your phone as a webcam for your PC.</h1>
+        <p class="lead">Your phone’s camera is far better than the one in your laptop. Eazycam sends it to your computer in 1080p, over Wi-Fi or a USB cable, and it shows up as a normal camera in every app.</p>
+        <div class="cta-row"><a class="btn btn-primary" href="/#download">Download free</a><a class="btn btn-ghost" href="/#setup">See how setup works</a></div>
+      </div>
+      <div class="p-hero-vis" data-fit-w="565" data-fit-h="460">
+        <Laptop><DeskApp /></Laptop>
+        <Phone><PhoneLive /></Phone>
+      </div>
+    </section>
+    <div class="specs"><div><b>1080p</b><span>at 30 fps, 16:9</span></div><div><b>~1 min</b><span>to set up</span></div><div><b>Wi-Fi + USB</b><span>no developer options</span></div><div><b>₹0</b><span>free in 1080p</span></div></div>
+
+    <section class="chapter">
+      <div><span class="eyebrow">Connection</span><h2 class="h2" style="margin-top:12px">Plug in, or don’t.</h2><p class="lead">Wi-Fi works across the room. A USB cable gives the lowest delay and charges your phone while you talk.</p><ul><li>USB works without developer options</li><li>Finds your computer on Wi-Fi by itself</li><li>Switch between the two mid-call</li></ul></div>
+      <div class="ch-vis">
+        <div class="usb-scene" data-fit-w="528" data-fit-h="380">
+          <Laptop><DeskApp link="USB · 3 ms" /></Laptop>
+          <Phone><PhoneLive link="USB · 3 ms" /></Phone>
+          <svg class="cable" viewBox="0 0 528 380" aria-hidden="true">
+            <path class="wire" d="M116 300 C116 362, 160 346, 200 338"/>
+            <path class="sig" d="M116 300 C116 362, 160 346, 200 338"/>
+            <rect class="plug" x="109" y="287" width="14" height="16" rx="3"/>
+            <rect class="plug" x="196" y="332" width="16" height="11" rx="3"/>
+          </svg>
+          <div class="port"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v14M8 7l4-4 4 4M7 12h2v3M17 10h-2v4M7 15c0 2 2 3 5 3s5-1 5-3"/></svg></span><span><b>USB connected</b>3 ms delay · charging</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="chapter flip">
+      <div><span class="eyebrow">Reliability</span><h2 class="h2" style="margin-top:12px">Keeps going when life happens.</h2><p class="lead">Wi-Fi blips, a call comes in, the screen locks. Eazycam picks up where it left off, and your meeting app never loses the camera.</p><ul><li>Reconnects on its own after a drop</li><li>Streams with the screen locked</li><li>Keeps the same camera in your call</li></ul></div>
+      <div class="ch-vis"><div class="events">
+        <div class="ev"><span class="t">10:02</span><i></i><span><b>Streaming</b> · Wi-Fi · 1080p</span></div>
+        <div class="ev"><span class="t">10:18</span><i></i><span><b>Screen locked</b> · still streaming</span></div>
+        <div class="ev"><span class="t">10:41</span><i class="w"></i><span><b>Wi-Fi dropped</b></span></div>
+        <div class="ev"><span class="t">10:41</span><i></i><span><b>Back in 2 seconds</b> · same call</span></div>
+        <div class="ev"><span class="t">11:30</span><i></i><span><b>Call ended</b> · 1 h 28 min</span></div>
+      </div></div>
+    </section>
+    <section class="chapter">
+      <div><span class="eyebrow">Privacy</span><h2 class="h2" style="margin-top:12px">Only your computer can see it.</h2><p class="lead">Each computer pairs once with a code or QR. Video goes straight from phone to computer on your own network, never through our servers.</p><ul><li>One-time pairing per computer</li><li>Video stays on your network</li><li>Stop from either device</li></ul></div>
+      <div class="ch-vis">
+        <div class="dev-phone"><div class="fit" data-w="360" data-h="800"><div class="fit-in"><div class="ui ph"><div class="ph-status"><span>9:41</span><span>5G ▮▮▮ 82%</span></div><div style="flex:1;display:flex;align-items:center;padding:20px"><div style="width:100%;background:#1b201d;border-radius:22px;padding:26px;text-align:center"><div style="font-size:15px;color:#98a39d">Pair with DESKTOP-4K2?</div><div style="font-family:var(--mono);font-size:40px;letter-spacing:.12em;margin:16px 0;color:#fff">482 913</div><div style="font-size:13px;color:#7d8782">Check this matches the code on your computer.</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;font-size:16px"><span style="padding:13px;border-radius:12px;background:rgba(255,255,255,.08)">Cancel</span><span style="padding:13px;border-radius:12px;background:#1EA73F;color:#fff">Pair</span></div></div></div></div></div></div><img src="/frames/pixel6.png" alt=""></div>
+      </div>
+    </section>
+
+    <section class="sec" style="padding-top:24px">
+      <div class="head" style="margin-bottom:28px"><span class="eyebrow">Compare</span><h2 class="h2">Laptop webcam vs. your phone with Eazycam</h2></div>
+      <div class="cmp-wrap"><table class="cmp">
+        <tr><th></th><th>Typical laptop webcam</th><th>Phone with Eazycam</th></tr>
+        <tr><td>Resolution</td><td>720p</td><td class="y">1080p at 30 fps</td></tr>
+        <tr><td>Low light</td><td>Grainy, dark</td><td class="y">Phone camera sensor</td></tr>
+        <tr><td>Framing</td><td>Fixed, from below</td><td class="y">Place it at eye level</td></tr>
+        <tr><td>Cost</td><td>Built in</td><td class="y">Free, using a phone you own</td></tr>
+      </table></div>
+    </section>
+
+    <section class="sec two" style="padding-top:0">
+      <div><h2 class="h2">Requirements</h2>
+        <div class="req-wrap"><table class="req"><tr><th>Phone</th><td>Android 8.0 or newer</td></tr><tr><th>Computer</th><td>Windows 10 or 11, 64-bit</td></tr><tr><th>Connection</th><td>Same Wi-Fi network, or a USB cable</td></tr><tr><th>Apps</th><td>Zoom, Google Meet, Teams, Discord, OBS Studio and others</td></tr></table></div></div>
+      <div class="faq"><h2 class="h2" style="margin-bottom:24px">FAQ</h2>
+        <details open><summary>Does Eazycam work in OBS?</summary><p>Yes. Add a Video Capture Device source in OBS and choose “Eazycam”.</p></details>
+        <details><summary>Will it drain my battery?</summary><p>Use USB to charge while you stream, or lock the screen on Wi-Fi to save power. Eazycam keeps streaming.</p></details>
+        <details><summary>Is my video sent to the internet?</summary><p>No. Video goes directly from your phone to your computer on your own network or cable.</p></details>
+      </div>
+    </section>
+
+    <section class="cta-band"><div><h2 class="h2">Your better webcam is in your pocket.</h2><p class="lead">Free in 1080p. Set up in about a minute.</p></div><a class="btn btn-white" href="/#download">Download Eazycam</a></section>
+  </div>
+</main>
+</Base>

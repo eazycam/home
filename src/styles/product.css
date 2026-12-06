@@ -55,3 +55,10 @@
 .cta-band .btn { position: relative; z-index: 1; }
 .btn-white { background: #fff; color: var(--green-ink); }
 .btn-white:hover { background: #f0f5f1; }
+
+/* Requirements table */
+.req-wrap { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--card); margin-top: 24px; }
+.req th, .req td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line); font-size: var(--fs-small); }
+.req th { background: var(--bg-soft); font-weight: 500; color: var(--text-2); }
+.req td { color: var(--text-2); }
+.req tr:last-child td { border-bottom: 0; }
