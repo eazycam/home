@@ -251,3 +251,8 @@ input:disabled + *, .check:has(input:disabled) { opacity: .5; cursor: not-allowe
 .bg-canvas { width: 100%; height: auto; }
 .bg-you { position: absolute; left: 50%; bottom: 0; width: 26%; aspect-ratio: 1 / 1.05; transform: translateX(-50%); border-radius: 50% 50% 0 0 / 40% 40% 0 0; background: rgba(0,0,0,.16); outline: 2px dashed rgba(255,255,255,.55); outline-offset: -2px; pointer-events: none; }
 .tool-field input[type="file"] { height: auto; padding: 8px; width: 100%; min-width: 0; font-size: var(--fs-micro); }
+.bg-mode { display: grid; gap: 12px; }
+.bg-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.bg-sw { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line-strong); cursor: pointer; padding: 0; }
+.bg-gp { width: 42px; }
+.bg-sw:hover { transform: scale(1.06); }

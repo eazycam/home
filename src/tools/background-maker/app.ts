@@ -4,7 +4,11 @@ import { recordUse } from '../shared/trial';
 
 const STORE = 'ez-bg-maker';
 const W = 1920, H = 1080;
-interface Settings { template: number; name: string; role: string; color: string; side: 'left' | 'right'; showText: boolean }
+type Mode = 'template' | 'image' | 'solid' | 'gradient';
+interface Settings { mode: Mode; template: number; name: string; role: string; color: string; side: 'left' | 'right'; showText: boolean; solid: string; gradA: string; gradB: string; angle: number; radial: boolean; blur: number; dim: number }
+
+const GRADIENTS: [string, string, number][] = [['#1EA73F', '#0B3A1C', 135], ['#5B8DEF', '#1A2A44', 160], ['#F59E0B', '#E5484D', 120], ['#A78BFA', '#4C1D95', 150], ['#F4C9CF', '#FBEAEC', 180], ['#E6EEF0', '#B9C7CC', 180]];
+const SWATCHES = ['#FFFFFF', '#F1F3F2', '#1F2937', '#0B1A10', '#1EA73F', '#2563EB', '#7C3AED', '#E5484D', '#F59E0B'];
 
 type Draw = (g: CanvasRenderingContext2D, s: Settings, room: HTMLImageElement | null) => { ink: string; sub: string };
 const shade = (hex: string, amt: number) => { const n = parseInt(hex.slice(1), 16); const f = (c: number) => Math.round(Math.min(255, Math.max(0, c + amt * 255))); return `rgb(${f(n >> 16)}, ${f((n >> 8) & 255)}, ${f(n & 255)})`; };
@@ -20,13 +24,30 @@ const TEMPLATES: { name: string; draw: Draw }[] = [
 
 export function mount(root: HTMLElement) {
   const saved: Partial<Settings> = (() => { try { return JSON.parse(localStorage.getItem(STORE) || '{}'); } catch { return {}; } })();
-  const s: Settings = { template: 0, name: '', role: '', color: '#1EA73F', side: 'left', showText: true, ...saved };
-  let logo: HTMLImageElement | null = null, room: HTMLImageElement | null = null, mirror = false;
+  const s: Settings = { mode: 'template', template: 0, name: '', role: '', color: '#1EA73F', side: 'left', showText: true, solid: '#F1F3F2', gradA: '#1EA73F', gradB: '#0B3A1C', angle: 135, radial: false, blur: 0, dim: 20, ...saved };
+  let logo: HTMLImageElement | null = null, room: HTMLImageElement | null = null, photo: HTMLImageElement | null = null, mirror = false;
 
   root.innerHTML = `
   <div class="bg tool">
     <div class="tool-panel">
-      <fieldset class="tool-group"><legend>Template</legend><div class="bg-tpls"></div></fieldset>
+      <fieldset class="tool-group"><legend>Background</legend>
+        <div class="seg2x2" role="radiogroup">${([['template', 'Templates'], ['image', 'Image'], ['solid', 'Colour'], ['gradient', 'Gradient']] as const).map(([v, n]) => `<label><input type="radio" name="mode" value="${v}"> ${n}</label>`).join('')}</div>
+      </fieldset>
+      <div class="bg-mode" data-mode="template"><div class="bg-tpls"></div></div>
+      <div class="bg-mode" data-mode="image">
+        <label class="tool-field">Your image<input type="file" accept="image/*" name="bgimage"></label>
+        <div class="tool-row"><label class="tool-field">Blur <span class="tp-val" data-for="blur"></span><input type="range" name="blur" min="0" max="30" step="1"></label><label class="tool-field">Darken <span class="tp-val" data-for="dim"></span><input type="range" name="dim" min="0" max="70" step="5"></label></div>
+      </div>
+      <div class="bg-mode" data-mode="solid">
+        <label class="tool-field">Background colour<input type="color" name="solid"></label>
+        <div class="bg-swatches">${SWATCHES.map(c => `<button type="button" class="bg-sw" data-c="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('')}</div>
+      </div>
+      <div class="bg-mode" data-mode="gradient">
+        <div class="bg-swatches">${GRADIENTS.map(([a, b, d], i) => `<button type="button" class="bg-sw bg-gp" data-g="${i}" style="background:linear-gradient(${d}deg, ${a}, ${b})" aria-label="Gradient ${i + 1}"></button>`).join('')}</div>
+        <div class="tool-row"><label class="tool-field">From<input type="color" name="gradA"></label><label class="tool-field">To<input type="color" name="gradB"></label></div>
+        <label class="tool-field">Angle <span class="tp-val" data-for="angle"></span><input type="range" name="angle" min="0" max="360" step="5"></label>
+        <label class="check"><input type="checkbox" name="radial"> Radial (glow from the centre)</label>
+      </div>
       <label class="tool-field">Name<input name="name" maxlength="40" placeholder="Priya Sharma"></label>
       <label class="tool-field">Role or company<input name="role" maxlength="60" placeholder="Head of Design · Acme"></label>
       <label class="tool-field">Logo (optional)<input type="file" accept="image/*" name="logo"></label>
@@ -38,18 +59,19 @@ export function mount(root: HTMLElement) {
       <p class="tool-note">Keep your name to one side: you’ll be in the middle. Zoom flips your view of the background, but everyone else sees the text the right way round.</p>
     </div>
     <div class="tool-stage">
-      <div class="bg-view"><canvas class="bg-canvas" width="${W}" height="${H}" aria-label="Background preview"></canvas><span class="bg-you" aria-hidden="true"></span></div>
+      <div class="bg-view"><canvas class="bg-canvas" width="${W}" height="${H}" data-ctx aria-label="Background preview"></canvas><span class="bg-you" aria-hidden="true"></span></div>
       <div class="tool-bar"><button class="btn btn-primary" data-act="download" type="button">Download background</button><span class="small">1920 × 1080 PNG · works in Zoom, Teams and Google Meet</span></div>
     </div>
   </div>`;
 
   const $ = <T extends Element = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
-  const canvas = $<HTMLCanvasElement>('.bg-canvas'), g = canvas.getContext('2d')!;
+  const canvas = $<HTMLCanvasElement>(".bg-canvas"), g = canvas.getContext("2d", { willReadFrequently: true })!;
 
   const draw = () => {
     g.save(); g.clearRect(0, 0, W, H);
-    const { ink, sub } = TEMPLATES[s.template].draw(g, s, room);
+    let { ink, sub } = s.mode === 'template' ? TEMPLATES[s.template].draw(g, s, room) : drawCustom();
     const left = s.side === 'left', x = left ? 120 : W - 120;
+    if (s.mode !== 'template') ({ ink, sub } = inkFor(left ? 120 : W - 820, H - 260));
     g.textAlign = left ? 'left' : 'right';
     let y = H - 150;
     if (logo) {
@@ -62,6 +84,34 @@ export function mount(root: HTMLElement) {
     canvas.style.transform = mirror ? 'scaleX(-1)' : '';
   };
   const save = () => { try { localStorage.setItem(STORE, JSON.stringify(s)); } catch { /* storage blocked */ } };
+
+  // Image, colour and gradient backgrounds.
+  function drawCustom() {
+    if (s.mode === 'solid') { g.fillStyle = s.solid; g.fillRect(0, 0, W, H); }
+    else if (s.mode === 'gradient') {
+      let gr: CanvasGradient;
+      if (s.radial) { gr = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, W * 0.62); }
+      else { const a = (s.angle - 90) * Math.PI / 180, r = Math.abs(W / 2 * Math.cos(a)) + Math.abs(H / 2 * Math.sin(a)); gr = g.createLinearGradient(W / 2 - Math.cos(a) * r, H / 2 - Math.sin(a) * r, W / 2 + Math.cos(a) * r, H / 2 + Math.sin(a) * r); }
+      gr.addColorStop(0, s.gradA); gr.addColorStop(1, s.gradB); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    } else {
+      g.fillStyle = '#d9ddd9'; g.fillRect(0, 0, W, H);
+      if (photo) {
+        const k = Math.max(W / photo.width, H / photo.height), pw = photo.width * k, ph = photo.height * k, pad = s.blur * 2;
+        if (s.blur) g.filter = `blur(${s.blur}px)`;
+        g.drawImage(photo, (W - pw) / 2 - pad, (H - ph) / 2 - pad, pw + pad * 2, ph + pad * 2);
+        g.filter = 'none';
+        if (s.dim) { g.fillStyle = `rgba(0,0,0,${s.dim / 100})`; g.fillRect(0, 0, W, H); }
+      }
+    }
+    return { ink: '#fff', sub: 'rgba(255,255,255,.8)' };
+  }
+  // Pick white or dark text from how light the background is where the text goes.
+  function inkFor(x: number, y: number) {
+    const d = g.getImageData(Math.max(0, x), y, 700, 200).data;
+    let sum = 0; for (let i = 0; i < d.length; i += 16) sum += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+    const light = sum / (d.length / 16) > 150;
+    return light ? { ink: '#121A15', sub: '#4B5650' } : { ink: '#FFFFFF', sub: 'rgba(255,255,255,.82)' };
+  }
 
   // Template thumbnails are small renders of the same templates.
   const tpls = $('.bg-tpls');
@@ -77,6 +127,25 @@ export function mount(root: HTMLElement) {
     const el = $<HTMLInputElement>(`[name="${n}"]`); el.value = String(s[n]);
     el.addEventListener('input', () => { (s as any)[n] = el.value; draw(); if (n === 'color') thumbs(); save(); });
   });
+  const showMode = () => root.querySelectorAll<HTMLElement>('.bg-mode').forEach(m => (m.hidden = m.dataset.mode !== s.mode));
+  root.querySelectorAll<HTMLInputElement>('[name="mode"]').forEach(r => { r.checked = r.value === s.mode; r.addEventListener('change', () => { s.mode = r.value as Mode; showMode(); draw(); save(); }); });
+  const vals = () => root.querySelectorAll<HTMLElement>('.bg-mode .tp-val').forEach(v => (v.textContent = v.dataset.for === 'angle' ? `${s.angle}°` : v.dataset.for === 'blur' ? `${s.blur}px` : `${s.dim}%`));
+  (['solid', 'gradA', 'gradB', 'angle', 'blur', 'dim'] as const).forEach(n => {
+    const el = $<HTMLInputElement>(`[name="${n}"]`); el.value = String(s[n]);
+    el.addEventListener('input', () => { (s as any)[n] = el.type === 'range' ? +el.value : el.value; vals(); draw(); save(); });
+  });
+  const radial = $<HTMLInputElement>('[name="radial"]'); radial.checked = s.radial;
+  radial.addEventListener('change', () => { s.radial = radial.checked; draw(); save(); });
+  root.querySelectorAll<HTMLElement>('[data-c]').forEach(b => b.addEventListener('click', () => { s.solid = b.dataset.c!; $<HTMLInputElement>('[name="solid"]').value = s.solid; draw(); save(); }));
+  root.querySelectorAll<HTMLElement>('[data-g]').forEach(b => b.addEventListener('click', () => {
+    [s.gradA, s.gradB, s.angle] = GRADIENTS[+b.dataset.g!]; s.radial = false; radial.checked = false;
+    $<HTMLInputElement>('[name="gradA"]').value = s.gradA; $<HTMLInputElement>('[name="gradB"]').value = s.gradB; $<HTMLInputElement>('[name="angle"]').value = String(s.angle); vals(); draw(); save();
+  }));
+  $<HTMLInputElement>('[name="bgimage"]').addEventListener('change', e => {
+    const f = (e.target as HTMLInputElement).files?.[0]; if (!f) return;
+    const img = new Image(); img.onload = () => { photo = img; draw(); }; img.src = URL.createObjectURL(f);
+  });
+  showMode(); vals();
   $<HTMLInputElement>('[name="mirror"]').addEventListener('change', e => { mirror = (e.target as HTMLInputElement).checked; draw(); });
   $<HTMLInputElement>('[name="logo"]').addEventListener('change', e => {
     const f = (e.target as HTMLInputElement).files?.[0]; if (!f) return;
