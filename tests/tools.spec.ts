@@ -13,9 +13,9 @@ test('hub search narrows the list', async ({ page }) => {
 });
 
 test('tool page has its heading, data, plans and related tools', async ({ page }) => {
-  await page.goto('/tools/teleprompter/');
+  await page.goto('/tools/eye-contact/');
   await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.locator('h1')).toHaveText('Teleprompter');
+  await expect(page.locator('h1')).toHaveText('Eye Contact Fix');
   const ld = await page.locator('script[type="application/ld+json"]').textContent();
   for (const t of ['WebApplication', 'FAQPage', 'BreadcrumbList']) expect(ld).toContain(`"@type":"${t}"`);
   await expect(page.locator('.soon-note')).toContainText('Coming soon');
