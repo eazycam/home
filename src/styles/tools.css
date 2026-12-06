@@ -120,3 +120,8 @@
 .pv .cap { position: absolute; z-index: 3; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,.72); color: #fff; padding: 4px 9px; border-radius: 5px; font-size: 11px; white-space: nowrap; }
 .pv .cap b { color: #F5D90A; font-weight: 600; }
 .pv .corner { position: absolute; width: 14px; height: 14px; border-color: #3DD463; border-style: solid; border-width: 0; }
+
+/* Tool page: "coming soon" note and the slot a live tool mounts into */
+.soon-note { margin-top: 22px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 10px; background: var(--accent-bg); color: var(--accent); font-size: var(--fs-small); font-weight: 500; }
+.tool-app-wrap { margin: 0 0 var(--sec); }
+.pro-card .btn[disabled] { opacity: .55; cursor: not-allowed; }

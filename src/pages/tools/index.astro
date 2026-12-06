@@ -1,8 +1,47 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ToolCard from '../../components/ToolCard.astro';
-import { TOOLS } from '../../data/tools';
+import PlanBadges from '../../components/PlanBadges.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { TOOLS, CATS } from '../../data/tools';
+import { SITE } from '../../data/site';
+
+const jsonLd = [
+  { '@type': 'CollectionPage', name: 'Eazycam tools', url: `${SITE.url}/tools/` },
+  { '@type': 'ItemList', itemListElement: TOOLS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/tools/${t.slug}/`, name: t.name })) },
+  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'Tools', item: `${SITE.url}/tools/` }] },
+];
 ---
-<Base title="Tools for everything you do on camera · Eazycam" description="Record, look better, edit, grow and go live. Tools that run in your browser.">
-  <main class="page on"><div class="rail sec"><h1 class="title">Tools</h1><div class="cards" style="margin-top:32px">{TOOLS.map(t => <ToolCard tool={t} />)}</div></div></main>
+<Base title="Tools for everything you do on camera · Eazycam" description={`Record, look better, edit, grow and go live. ${TOOLS.length} tools that run in your browser, with a free trial for every one.`} jsonLd={jsonLd}>
+  <main class="page on" id="page-tools">
+    <div class="rail">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Tools' }]} />
+      <section class="hub-head">
+        <div><h1 class="title">Tools for everything you do on camera</h1><p class="lead">Record, look better, edit, grow and go live. {TOOLS.length} tools that work in your browser, and work even better with Eazycam as your camera. Every tool has a free trial; Pro unlocks the full thing.</p></div>
+        <div class="why"><h2>Every tool here</h2><ul><li>Starts with a free trial, no sign-up</li><li>Runs in your browser, files stay on your device</li><li>Unlocks fully with Eazycam Pro</li></ul></div>
+      </section>
+      <div class="toolbar">
+        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Search tools, e.g. “teleprompter”, “background”, “captions”" aria-label="Search tools" /><kbd>/</kbd></label>
+        <div class="tabs" id="hubTabs"><button class="on" data-cat="all">All</button>{Object.entries(CATS).map(([k, c]) => <button data-cat={k}>{c.name}</button>)}</div>
+      </div>
+      <div id="hubGroups">
+        {Object.entries(CATS).map(([k, c]) => (
+          <section class="grp" data-grp={k}>
+            <div class="grp-head"><h2>{c.name}</h2><span class="small">{c.blurb}</span></div>
+            <div class="cards">{TOOLS.filter(t => t.cat === k).map(t => <ToolCard tool={t} />)}</div>
+          </section>
+        ))}
+      </div>
+      <p class="empty" id="hubEmpty">No tools match that search.</p>
+
+      <section class="sec" style="padding-bottom:0">
+        <div class="head"><h2 class="h2">All tools at a glance</h2><p class="lead">What each tool does, where it runs, and what you get on each plan.</p></div>
+        <div class="glance-wrap"><table class="glance">
+          <tr><th>Tool</th><th>What it does</th><th>Runs</th><th>Plans</th></tr>
+          {TOOLS.map(t => <tr><td><a href={`/tools/${t.slug}/`}>{t.name}</a></td><td>{t.desc}</td><td>{t.runs === 'ai' ? 'Uses AI' : 'In your browser'}</td><td><PlanBadges /></td></tr>)}
+        </table></div>
+      </section>
+    </div>
+  </main>
+  <script>import '../../scripts/hub.ts';</script>
 </Base>

@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolPreview from '../../components/ToolPreview.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import Plans from '../../components/Plans.astro';
+import Faq from '../../components/Faq.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { TOOLS, CATS, related, type Tool } from '../../data/tools';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() { return TOOLS.map(tool => ({ params: { slug: tool.slug }, props: { tool } })); }
+interface Props { tool: Tool }
+const { tool } = Astro.props;
+const cat = CATS[tool.cat];
+const url = `${SITE.url}/tools/${tool.slug}/`;
+const STEPS: Record<string, string[]> = {
+  record: ['Open the tool', 'Pick your camera, screen or phone', 'Record and save to your device'],
+  look: ['Turn on your camera', 'Pick a look or style', 'Use it live or save the result'],
+  edit: ['Drop in your file', 'Choose what to fix', 'Download the result'],
+  grow: ['Add your video', 'Let it find the best parts', 'Export and post'],
+  live: ['Set it up once', 'Pick “Eazycam” in your call or OBS', 'Go live'],
+};
+const stepNotes = [tool.runs === 'ai' ? 'Processed for this task, then deleted.' : 'Runs in your browser. Nothing is uploaded.', 'Works best with Eazycam as your camera.', 'Free to use while Pro is on its way.'];
+const jsonLd = [
+  { '@type': 'WebApplication', name: tool.name, url, description: tool.desc, applicationCategory: 'MultimediaApplication', operatingSystem: 'Any (web browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, isAccessibleForFree: true },
+  { '@type': 'FAQPage', mainEntity: tool.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` }, { '@type': 'ListItem', position: 2, name: 'Tools', item: `${SITE.url}/tools/` }, { '@type': 'ListItem', position: 3, name: tool.name, item: url }] },
+];
+// Live tools ship a client module at src/tools/<slug>/app.ts exporting mount(el). Vite only bundles the ones that exist.
+const apps = import.meta.glob('../../tools/*/app.ts');
+const hasApp = tool.status === 'live' && `../../tools/${tool.slug}/app.ts` in apps;
+---
+<Base title={`${tool.name}: free online tool · Eazycam`} description={`${tool.desc} Free to try, runs in your browser.`} jsonLd={jsonLd}>
+  <main class="page on" id="page-tool">
+    <div class="rail">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Tools', href: '/tools/' }, { label: tool.name }]} />
+      <section class="tool-top">
+        <div>
+          <span class="eyebrow">{cat.name}</span>
+          <h1 class="title" style="margin-top:12px">{tool.name}</h1>
+          <p class="lead">{tool.desc}</p>
+          <div class="tags"><span class="tg">{tool.runs === 'ai' ? 'Uses AI' : 'In your browser'}</span>{tool.fresh && <span class="tg new">New</span>}<span class="pl free">Free trial</span><span class="pl pro">Pro</span></div>
+          {hasApp
+            ? <div class="cta-row"><a class="btn btn-primary" href="#tool-app">Open the tool</a><a class="btn btn-ghost" href="#plans">Compare plans</a></div>
+            : <p class="soon-note">Coming soon. This tool is being built and will appear right here.</p>}
+        </div>
+        <div class="tool-shot"><ToolPreview tool={tool} /></div>
+      </section>
+      {hasApp && <section class="tool-app-wrap"><div id="tool-app" data-slug={tool.slug}></div></section>}
+      <Plans />
+      <section class="sec" style="padding-bottom:0"><div class="head"><span class="eyebrow">How it works</span><h2 class="h2">Three steps.</h2></div>
+        <div class="how">{STEPS[tool.cat].map((s, i) => <div><b>0{i + 1}</b><h3>{s}</h3><p class="small">{stepNotes[i]}</p></div>)}</div>
+      </section>
+      <section class="sec two" style="padding-bottom:0">
+        <div><h2 class="h2">Questions</h2><p class="lead" style="margin-top:12px">Everything about {tool.name}, plans and privacy.</p></div>
+        <Faq items={tool.faq} />
+      </section>
+      <section class="sec" style="padding-bottom:0"><div class="head-row" style="margin-bottom:24px"><h2 class="h2">More {cat.name.toLowerCase()} tools</h2><a class="link" href="/tools/">All tools →</a></div>
+        <div class="cards" data-related>{related(tool).map(t => <ToolCard tool={t} />)}</div>
+      </section>
+    </div>
+  </main>
+  {hasApp && <script>
+    const apps = import.meta.glob('../../tools/*/app.ts');
+    document.addEventListener('astro:page-load', async () => {
+      const el = document.getElementById('tool-app');
+      if (!el || el.dataset.mounted) return;
+      el.dataset.mounted = '1';
+      const load = apps[`../../tools/${el.dataset.slug}/app.ts`];
+      if (load) ((await load()) as { mount: (el: HTMLElement) => void }).mount(el);
+    });
+  </script>}
+</Base>
