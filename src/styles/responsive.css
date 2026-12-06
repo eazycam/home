@@ -1,0 +1,94 @@
+/* =====================================================================
+   FOOTER
+   ===================================================================== */
+footer { background: var(--bg-soft); border-top: 1px solid var(--line); padding: 64px 0 28px; }
+.foot { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 32px; }
+.foot h4 { font-size: var(--fs-micro); font-weight: 500; color: var(--text-3); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 14px; }
+.foot a { display: block; font-size: var(--fs-small); color: var(--text-2); padding: 4px 0; }
+.foot a:hover { color: var(--text); }
+.foot a.wordmark { display: inline-block; font-size: 20px; color: var(--text); padding: 0; }  /* the footer link style must not shrink or grey the wordmark */
+.copy { display: flex; justify-content: space-between; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); }
+
+/* =====================================================================
+   Responsive
+   ===================================================================== */
+@media (max-width: 1080px) {
+  .pin .rail, .darkband .rail, .p-hero, .chapter, .faq-grid, .hub-head, .two { grid-template-columns: 1fr; }
+  .chapter.flip .ch-vis { order: 0; }
+  .pin { height: auto; } .pin .sticky { position: static; height: auto; padding: var(--sec) 0; }
+  .workbench { grid-template-columns: 1fr; } .wb-col + .wb-col { border-left: 0; border-top: 1px solid var(--line); }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .exams { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 720px) {
+  :root { --fs-display: 36px; --fs-title: 32px; --fs-h2: 28px; --gutter: 16px; --sec: 64px; }
+  .cards, .dl-grid, .feats, .how, .specs { grid-template-columns: 1fr; }
+  .specs div { border-left: 0; border-top: 1px solid var(--line); } .specs div:first-child { border-top: 0; }
+  .exams { grid-template-columns: 1fr 1fr; }
+  .stage { margin-top: 28px; }
+  .head-row, .cta-band, .ask, .tool-hero { flex-direction: column; align-items: flex-start; }
+  .foot { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* =====================================================================
+   Small screens: menu, scale-to-fit scenes, single-column layouts
+   ===================================================================== */
+.menu-btn { display: none; }
+.menu-btn path { transition: transform .3s var(--ease), opacity .2s; transform-origin: 12px 12px; }
+.nav.open .menu-btn .l1 { transform: translateY(5px) rotate(45deg); }
+.nav.open .menu-btn .l2 { opacity: 0; }
+.nav.open .menu-btn .l3 { transform: translateY(-5px) rotate(-45deg); }
+/* Fixed-size device scenes scale down as one piece (see scaleFit in JS). */
+[data-fit-w] { transform-origin: 0 0; }
+/* Grid columns must be allowed to shrink below a scene's design width, or the scene widens the page. */
+.pin .rail > *, .darkband .rail > *, .p-hero > *, .chapter > *, .problem .rail > *, .moments .rail > * { min-width: 0; }
+@media (max-width: 1080px) {
+  .cards { grid-template-columns: 1fr 1fr; }
+  .tool-top, .plan-grid, .hub-head { grid-template-columns: 1fr; }
+  .moments .rail { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 860px) {
+  .menu-btn { display: grid; }
+  .nav .rail { gap: 16px; }
+  .links { position: fixed; left: 0; right: 0; top: var(--nav-h); flex-direction: column; gap: 0; padding: 8px var(--gutter) 20px; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); font-size: 17px; opacity: 0; visibility: hidden; transform: translateY(-8px); pointer-events: none; transition: opacity .25s var(--ease), transform .3s var(--ease), visibility 0s .3s; }
+  .links a { padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--text); }
+  .links a:last-child { border-bottom: 0; }
+  .nav.open .links { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition: opacity .25s var(--ease), transform .3s var(--ease), visibility 0s; }
+  .nav.open { background: var(--bg); }
+  .strip .rail { flex-direction: column; align-items: flex-start; gap: 12px; height: auto; padding-top: 20px; padding-bottom: 20px; }
+  .marks { flex-wrap: wrap; justify-content: flex-start; gap: 10px 22px; font-size: 15px; }
+}
+@media (max-width: 720px) {
+  .nav-right .btn-primary { height: 36px; padding: 0 12px; font-size: 14px; }
+  .nav-right .icon-btn { width: 36px; height: 36px; }
+  .cards, .how, .plan-grid, .two, .msetup, .dl-grid { grid-template-columns: 1fr; }
+  .hero { padding-top: 32px; }
+  .hero .cta-row { flex-direction: column; align-items: stretch; width: 100%; max-width: 320px; }
+  .chip-card { display: none; }
+  /* Keep the colour field under the devices only, clear of the hero text. */
+  .field { height: 44vw; clip-path: polygon(0 22%, 100% 0, 100% 100%, 0 100%); }  /* devices scale with width, so the field does too */
+  .ch-vis:has(.usb-scene) { min-height: 0; }
+  .head-row { margin-bottom: 28px; }
+  .dl { min-height: 0; padding: 24px; }
+  .dl > :not(.art) { max-width: 100%; }
+  .dl .art { display: none; }
+  .ask { padding: 18px; }
+  .chapter { padding: 48px 0; gap: 32px; }
+  .ch-vis { height: auto; }
+  .problem .rail, .darkband .rail { gap: 32px; }
+  .cta-band { padding: 28px; }
+  .tool-top { padding: 20px 0 40px; gap: 28px; }
+  .plan { padding: 22px; }
+  .glance-wrap { overflow-x: auto; }
+  .glance { min-width: 640px; }
+  .grp-head { flex-direction: column; gap: 4px; }
+  .faq-grid { gap: 24px; }
+  .copy { flex-direction: column; gap: 6px; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { flex: none; }
+}

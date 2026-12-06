@@ -1,0 +1,17 @@
+---
+import { NAV } from '../data/site';
+const path = Astro.url.pathname;
+---
+<header class="nav">
+  <div class="rail">
+    <a class="wordmark" href="/" aria-label="Eazycam home">eazy<span>cam</span></a>
+    <nav class="links" id="mainNav" aria-label="Main">
+      {NAV.map(l => <a href={l.href} class={!l.href.includes('#') && path.startsWith(l.href) ? 'on' : undefined}>{l.label}</a>)}
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" id="theme" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <a class="btn btn-primary" href="/#download">Download</a>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>

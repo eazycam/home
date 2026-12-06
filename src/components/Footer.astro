@@ -1,0 +1,12 @@
+---
+import { FOOTER } from '../data/site';
+---
+<footer>
+  <div class="rail">
+    <div class="foot">
+      <div><a class="wordmark" href="/" aria-label="Eazycam home">eazy<span>cam</span></a><p class="small" style="margin-top:12px;max-width:280px">Use your phone as a webcam for your PC, plus tools for everything you do on camera.</p></div>
+      {FOOTER.map(col => <div><h4>{col.heading}</h4>{col.links.map(l => <a href={l.href}>{l.label}</a>)}</div>)}
+    </div>
+    <div class="copy micro"><span>© {new Date().getFullYear()} Eazycam</span><span>Made in India</span></div>
+  </div>
+</footer>
