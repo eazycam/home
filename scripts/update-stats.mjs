@@ -1,4 +1,4 @@
-// Collects real install numbers and writes them to prototype/files/stats.json.
+// Collects real install numbers and writes them to public/stats.json.
 //   Android: the install count Google Play embeds in the public listing (behind the rounded "1K+").
 //   Windows: download counts of the installer assets on GitHub Releases.
 //   Active users (last 30 days) and countries: the app's Firebase Analytics (GA4 Data API), when
@@ -10,7 +10,7 @@ import { createSign } from 'node:crypto';
 
 const PLAY_ID = 'com.eazycam.app';
 const REPO = 'eazycam/home';
-const OUT = new URL('../prototype/files/stats.json', import.meta.url);
+const OUT = new URL('../public/stats.json', import.meta.url);
 
 async function playInstalls() {
   const res = await fetch(`https://play.google.com/store/apps/details?id=${PLAY_ID}&hl=en&gl=US`, { headers: { 'user-agent': 'Mozilla/5.0' } });

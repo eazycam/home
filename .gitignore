@@ -1,3 +1,7 @@
 .DS_Store
 node_modules/
-.env
+.envnode_modules
+dist
+.astro
+test-results
+playwright-report
